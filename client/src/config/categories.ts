@@ -1,0 +1,298 @@
+import { 
+  Heart, 
+  Baby, 
+  Calendar, 
+  Utensils, 
+  Sparkles, 
+  DollarSign,
+  Calculator,
+  Weight,
+  Flame,
+  Ruler,
+  Target,
+  Apple,
+  PieChart,
+  Activity,
+  Droplets,
+  Stethoscope,
+  Zap
+} from "lucide-react";
+
+export const categories = [
+  {
+    slug: "health-fitness",
+    name: "Health & Fitness",
+    description: "Body composition, metabolism, and fitness tracking tools designed for women's health goals",
+    icon: Heart,
+    bgColor: "bg-green-100 dark:bg-green-900",
+    iconColor: "text-green-500",
+    calculators: [
+      {
+        slug: "bmi",
+        name: "BMI Calculator",
+        description: "Calculate your body mass index with women-specific considerations",
+        path: "/calculator/bmi",
+        icon: Weight,
+        iconColor: "text-green-500",
+      },
+      {
+        slug: "bmr",
+        name: "BMR Calculator", 
+        description: "Calculate your basal metabolic rate and daily calorie needs",
+        path: "/calculator/bmr",
+        icon: Flame,
+        iconColor: "text-orange-500",
+      },
+      {
+        slug: "body-fat",
+        name: "Body Fat Calculator",
+        description: "Estimate your body fat percentage using measurements",
+        path: "/calculator/body-fat",
+        icon: Ruler,
+        iconColor: "text-pink-500",
+      },
+      {
+        slug: "ideal-weight",
+        name: "Ideal Weight Calculator",
+        description: "Find your ideal weight range based on height and frame",
+        path: "/calculator/ideal-weight",
+        icon: Target,
+        iconColor: "text-blue-500",
+      },
+      {
+        slug: "tdee",
+        name: "TDEE Calculator",
+        description: "Calculate total daily energy expenditure for accurate calorie goals",
+        path: "/calculator/tdee",
+        icon: Activity,
+        iconColor: "text-purple-500",
+      }
+    ]
+  },
+  {
+    slug: "pregnancy-fertility",
+    name: "Pregnancy & Fertility", 
+    description: "Comprehensive tools for conception planning, pregnancy tracking, and fertility awareness",
+    icon: Baby,
+    bgColor: "bg-purple-100 dark:bg-purple-900",
+    iconColor: "text-purple-500",
+    calculators: [
+      {
+        slug: "ovulation",
+        name: "Ovulation Calculator",
+        description: "Track your fertile window and ovulation dates",
+        path: "/calculator/ovulation",
+        icon: Heart,
+        iconColor: "text-primary",
+      },
+      {
+        slug: "due-date",
+        name: "Due Date Calculator",
+        description: "Calculate your baby's due date and track pregnancy milestones",
+        path: "/calculator/due-date",
+        icon: Baby,
+        iconColor: "text-purple-500",
+      },
+      {
+        slug: "conception-date",
+        name: "Conception Date Calculator", 
+        description: "Calculate when conception likely occurred",
+        path: "/calculator/conception-date",
+        icon: Calendar,
+        iconColor: "text-pink-500",
+      },
+      {
+        slug: "pregnancy-weight-gain",
+        name: "Pregnancy Weight Gain Calculator",
+        description: "Track healthy weight gain during pregnancy",
+        path: "/calculator/pregnancy-weight-gain", 
+        icon: Weight,
+        iconColor: "text-green-500",
+      },
+      {
+        slug: "kick-counter",
+        name: "Baby Kick Counter",
+        description: "Track your baby's movements and activity patterns",
+        path: "/calculator/kick-counter",
+        icon: Activity,
+        iconColor: "text-blue-500",
+      }
+    ]
+  },
+  {
+    slug: "period-cycle",
+    name: "Period & Cycle",
+    description: "Menstrual cycle tracking, PMS management, and reproductive health tools", 
+    icon: Calendar,
+    bgColor: "bg-primary-100 dark:bg-primary-900",
+    iconColor: "text-primary",
+    calculators: [
+      {
+        slug: "period-tracker",
+        name: "Period Tracker",
+        description: "Monitor your menstrual cycle and predict next periods",
+        path: "/calculator/period-tracker",
+        icon: Droplets,
+        iconColor: "text-primary",
+      },
+      {
+        slug: "cycle-length",
+        name: "Cycle Length Calculator",
+        description: "Calculate your average menstrual cycle length",
+        path: "/calculator/cycle-length",
+        icon: Calendar,
+        iconColor: "text-blue-500",
+      },
+      {
+        slug: "safe-days",
+        name: "Safe Days Calculator",
+        description: "Calculate fertility-aware method safe days",
+        path: "/calculator/safe-days",
+        icon: Heart,
+        iconColor: "text-green-500",
+      },
+      {
+        slug: "pms-tracker",
+        name: "PMS Symptoms Tracker",
+        description: "Track and manage premenstrual syndrome symptoms",
+        path: "/calculator/pms-tracker",
+        icon: Stethoscope,
+        iconColor: "text-orange-500",
+      }
+    ]
+  },
+  {
+    slug: "nutrition-diet",
+    name: "Nutrition & Diet",
+    description: "Personalized nutrition planning, macro tracking, and healthy eating tools for women",
+    icon: Utensils,
+    bgColor: "bg-orange-100 dark:bg-orange-900", 
+    iconColor: "text-orange-500",
+    calculators: [
+      {
+        slug: "macro",
+        name: "Macro Calculator",
+        description: "Calculate your ideal macronutrient distribution",
+        path: "/calculator/macro",
+        icon: PieChart,
+        iconColor: "text-blue-500",
+      },
+      {
+        slug: "calorie",
+        name: "Calorie Calculator",
+        description: "Calculate daily calorie needs for your goals",
+        path: "/calculator/calorie",
+        icon: Apple,
+        iconColor: "text-red-500",
+      },
+      {
+        slug: "water-intake",
+        name: "Water Intake Calculator", 
+        description: "Calculate your daily water needs for optimal hydration",
+        path: "/calculator/water-intake",
+        icon: Droplets,
+        iconColor: "text-blue-500",
+      },
+      {
+        slug: "intermittent-fasting",
+        name: "Intermittent Fasting Calculator",
+        description: "Plan your fasting and eating windows",
+        path: "/calculator/intermittent-fasting",
+        icon: Calendar,
+        iconColor: "text-purple-500",
+      },
+      {
+        slug: "weight-loss",
+        name: "Weight Loss Calculator",
+        description: "Plan sustainable weight loss with realistic timelines",
+        path: "/calculator/weight-loss",
+        icon: Target,
+        iconColor: "text-green-500",
+      }
+    ]
+  },
+  {
+    slug: "beauty-body",
+    name: "Beauty & Body",
+    description: "Body measurements, beauty tracking, and aesthetic wellness calculators",
+    icon: Sparkles,
+    bgColor: "bg-pink-100 dark:bg-pink-900",
+    iconColor: "text-pink-500", 
+    calculators: [
+      {
+        slug: "hair-growth",
+        name: "Hair Growth Calculator",
+        description: "Track hair growth rate and predict length goals",
+        path: "/calculator/hair-growth",
+        icon: Sparkles,
+        iconColor: "text-pink-500",
+      },
+      {
+        slug: "nail-growth", 
+        name: "Nail Growth Calculator",
+        description: "Calculate nail growth rate and maintenance schedule",
+        path: "/calculator/nail-growth",
+        icon: Sparkles,
+        iconColor: "text-purple-500",
+      },
+      {
+        slug: "waist-hip-ratio",
+        name: "Waist-to-Hip Ratio Calculator",
+        description: "Assess body fat distribution and health risks",
+        path: "/calculator/waist-hip-ratio",
+        icon: Ruler,
+        iconColor: "text-blue-500",
+      },
+      {
+        slug: "bust-size",
+        name: "Bust Size Calculator",
+        description: "Calculate proper bra size and measurements",
+        path: "/calculator/bust-size",
+        icon: Ruler,
+        iconColor: "text-pink-500",
+      }
+    ]
+  },
+  {
+    slug: "finance",
+    name: "Finance",
+    description: "Financial planning tools for life events and milestones affecting women",
+    icon: DollarSign,
+    bgColor: "bg-blue-100 dark:bg-blue-900",
+    iconColor: "text-blue-500",
+    calculators: [
+      {
+        slug: "maternity-leave-pay",
+        name: "Maternity Leave Pay Calculator",
+        description: "Calculate maternity leave benefits and pay",
+        path: "/calculator/maternity-leave-pay",
+        icon: Baby,
+        iconColor: "text-purple-500",
+      },
+      {
+        slug: "childcare-cost", 
+        name: "Childcare Cost Calculator",
+        description: "Estimate monthly and yearly childcare expenses",
+        path: "/calculator/childcare-cost",
+        icon: DollarSign,
+        iconColor: "text-blue-500",
+      },
+      {
+        slug: "education-savings",
+        name: "Education Savings Calculator",
+        description: "Plan and save for children's education costs",
+        path: "/calculator/education-savings",
+        icon: Target,
+        iconColor: "text-green-500",
+      },
+      {
+        slug: "wedding-budget",
+        name: "Wedding Budget Calculator",
+        description: "Plan and track wedding expenses and savings",
+        path: "/calculator/wedding-budget",
+        icon: Heart,
+        iconColor: "text-pink-500",
+      }
+    ]
+  }
+];

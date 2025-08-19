@@ -1,0 +1,257 @@
+[
+  {
+    "id": "health-fitness",
+    "name": "Health & Fitness",
+    "slug": "health-fitness",
+    "description": "Comprehensive health and fitness calculators to help you monitor your body composition, metabolic rate, and overall wellness.",
+    "longDescription": "Our health and fitness calculators are designed specifically for women's unique physiological needs. These tools help you understand your body composition, metabolic rate, and fitness levels to make informed decisions about your health journey.",
+    "icon": "fas fa-heartbeat",
+    "iconColor": "text-green-500",
+    "iconBg": "bg-green-100 dark:bg-green-900",
+    "keywords": "BMI, BMR, body fat, ideal weight, TDEE, health calculators",
+    "benefits": [
+      "Accurate body composition analysis",
+      "Personalized metabolic rate calculations",
+      "Track fitness progress over time",
+      "Science-based health assessments",
+      "Easy-to-understand results with explanations"
+    ],
+    "calculators": [
+      {
+        "id": "bmi",
+        "name": "BMI Calculator",
+        "slug": "bmi"
+      },
+      {
+        "id": "bmr",
+        "name": "BMR Calculator",
+        "slug": "bmr"
+      },
+      {
+        "id": "body-fat",
+        "name": "Body Fat Calculator",
+        "slug": "body-fat"
+      },
+      {
+        "id": "ideal-weight",
+        "name": "Ideal Weight Calculator",
+        "slug": "ideal-weight"
+      },
+      {
+        "id": "tdee",
+        "name": "TDEE Calculator",
+        "slug": "tdee"
+      }
+    ]
+  },
+  {
+    "id": "pregnancy-fertility",
+    "name": "Pregnancy & Fertility",
+    "slug": "pregnancy-fertility",
+    "description": "Essential calculators for pregnancy planning, tracking fertility windows, and monitoring pregnancy milestones.",
+    "longDescription": "Our pregnancy and fertility calculators provide accurate predictions and tracking tools for women who are trying to conceive or are already pregnant. These evidence-based tools help you understand your fertility patterns and pregnancy progression.",
+    "icon": "fas fa-baby",
+    "iconColor": "text-purple-500",
+    "iconBg": "bg-purple-100 dark:bg-purple-900",
+    "keywords": "ovulation, due date, conception, pregnancy weight gain, fertility",
+    "benefits": [
+      "Accurate ovulation and fertility window predictions",
+      "Reliable pregnancy due date calculations",
+      "Track healthy pregnancy weight gain",
+      "Monitor fetal development milestones",
+      "Science-based conception timing guidance"
+    ],
+    "calculators": [
+      {
+        "id": "ovulation",
+        "name": "Ovulation Calculator",
+        "slug": "ovulation"
+      },
+      {
+        "id": "due-date",
+        "name": "Due Date Calculator",
+        "slug": "due-date"
+      },
+      {
+        "id": "conception",
+        "name": "Conception Calculator",
+        "slug": "conception"
+      },
+      {
+        "id": "pregnancy-weight-gain",
+        "name": "Pregnancy Weight Gain",
+        "slug": "pregnancy-weight-gain"
+      },
+      {
+        "id": "kick-counter",
+        "name": "Kick Counter",
+        "slug": "kick-counter"
+      }
+    ]
+  },
+  {
+    "id": "period-cycle",
+    "name": "Period & Cycle",
+    "slug": "period-cycle",
+    "description": "Track your menstrual cycle, predict periods, and understand your reproductive health patterns.",
+    "longDescription": "Understanding your menstrual cycle is crucial for reproductive health. Our period and cycle calculators help you track patterns, predict future cycles, and identify your safe days for natural family planning.",
+    "icon": "fas fa-calendar-alt",
+    "iconColor": "text-primary-500",
+    "iconBg": "bg-primary-100 dark:bg-primary-900",
+    "keywords": "period tracker, cycle length, safe days, PMS symptoms, menstrual cycle",
+    "benefits": [
+      "Accurate period predictions",
+      "Identify irregular cycle patterns",
+      "Natural family planning support",
+      "PMS symptom tracking and prediction",
+      "Reproductive health insights"
+    ],
+    "calculators": [
+      {
+        "id": "period-tracker",
+        "name": "Period Tracker",
+        "slug": "period-tracker"
+      },
+      {
+        "id": "cycle-length",
+        "name": "Cycle Length Calculator",
+        "slug": "cycle-length"
+      },
+      {
+        "id": "safe-days",
+        "name": "Safe Days Calculator",
+        "slug": "safe-days"
+      },
+      {
+        "id": "pms",
+        "name": "PMS Calculator",
+        "slug": "pms"
+      }
+    ]
+  },
+  {
+    "id": "nutrition-diet",
+    "name": "Nutrition & Diet",
+    "slug": "nutrition-diet",
+    "description": "Personalized nutrition calculators for healthy eating, weight management, and dietary planning.",
+    "longDescription": "Proper nutrition is fundamental to women's health. Our nutrition calculators help you determine your caloric needs, macronutrient ratios, and hydration requirements based on your individual goals and lifestyle.",
+    "icon": "fas fa-apple-alt",
+    "iconColor": "text-red-500",
+    "iconBg": "bg-red-100 dark:bg-red-900",
+    "keywords": "macro calculator, calorie calculator, water intake, intermittent fasting, weight loss",
+    "benefits": [
+      "Personalized calorie and macro targets",
+      "Optimal hydration recommendations",
+      "Weight loss planning tools",
+      "Intermittent fasting schedules",
+      "Evidence-based nutrition guidance"
+    ],
+    "calculators": [
+      {
+        "id": "macro",
+        "name": "Macro Calculator",
+        "slug": "macro"
+      },
+      {
+        "id": "calorie",
+        "name": "Calorie Calculator",
+        "slug": "calorie"
+      },
+      {
+        "id": "water-intake",
+        "name": "Water Intake Calculator",
+        "slug": "water-intake"
+      },
+      {
+        "id": "intermittent-fasting",
+        "name": "Intermittent Fasting Calculator",
+        "slug": "intermittent-fasting"
+      },
+      {
+        "id": "weight-loss",
+        "name": "Weight Loss Calculator",
+        "slug": "weight-loss"
+      }
+    ]
+  },
+  {
+    "id": "beauty-body",
+    "name": "Beauty & Body",
+    "slug": "beauty-body",
+    "description": "Body measurement calculators and beauty-related tools for personal care and wellness.",
+    "longDescription": "Our beauty and body calculators help you understand your body proportions, track growth patterns, and make informed decisions about your personal care routine and body goals.",
+    "icon": "fas fa-ruler",
+    "iconColor": "text-pink-500",
+    "iconBg": "bg-pink-100 dark:bg-pink-900",
+    "keywords": "hair growth, nail growth, waist hip ratio, bust size, body measurements",
+    "benefits": [
+      "Track hair and nail growth progress",
+      "Understand body proportion ratios",
+      "Monitor body measurement changes",
+      "Set realistic beauty goals",
+      "Evidence-based growth predictions"
+    ],
+    "calculators": [
+      {
+        "id": "hair-growth",
+        "name": "Hair Growth Calculator",
+        "slug": "hair-growth"
+      },
+      {
+        "id": "nail-growth",
+        "name": "Nail Growth Calculator",
+        "slug": "nail-growth"
+      },
+      {
+        "id": "waist-hip-ratio",
+        "name": "Waist-to-Hip Ratio",
+        "slug": "waist-hip-ratio"
+      },
+      {
+        "id": "bust-size",
+        "name": "Bust Size Calculator",
+        "slug": "bust-size"
+      }
+    ]
+  },
+  {
+    "id": "finance",
+    "name": "Finance",
+    "slug": "finance",
+    "description": "Financial planning calculators for major life events and family financial decisions.",
+    "longDescription": "Financial planning is essential for women's independence and security. Our finance calculators help you plan for major life events like maternity leave, childcare costs, education savings, and wedding expenses.",
+    "icon": "fas fa-dollar-sign",
+    "iconColor": "text-blue-500",
+    "iconBg": "bg-blue-100 dark:bg-blue-900",
+    "keywords": "maternity leave, childcare costs, education savings, wedding budget, financial planning",
+    "benefits": [
+      "Plan for maternity leave expenses",
+      "Calculate childcare costs accurately",
+      "Set education savings goals",
+      "Budget for wedding expenses",
+      "Make informed financial decisions"
+    ],
+    "calculators": [
+      {
+        "id": "maternity-leave",
+        "name": "Maternity Leave Calculator",
+        "slug": "maternity-leave"
+      },
+      {
+        "id": "childcare",
+        "name": "Childcare Cost Calculator",
+        "slug": "childcare"
+      },
+      {
+        "id": "education-savings",
+        "name": "Education Savings Calculator",
+        "slug": "education-savings"
+      },
+      {
+        "id": "wedding-budget",
+        "name": "Wedding Budget Calculator",
+        "slug": "wedding-budget"
+      }
+    ]
+  }
+]
