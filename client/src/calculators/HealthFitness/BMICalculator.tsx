@@ -183,7 +183,7 @@ export default function BMICalculator() {
                     <div className="space-y-2 text-sm">
                       <div className={`flex justify-between p-2 rounded ${result.category === 'Underweight' ? 'bg-blue-100 dark:bg-blue-900' : ''}`}>
                         <span>Underweight:</span>
-                        <span className="font-medium">< 18.5</span>
+                        <span className="font-medium">&lt; 18.5</span>
                       </div>
                       <div className={`flex justify-between p-2 rounded ${result.category === 'Normal weight' ? 'bg-green-100 dark:bg-green-900' : ''}`}>
                         <span>Normal weight:</span>
