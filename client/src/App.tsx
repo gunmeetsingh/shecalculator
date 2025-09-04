@@ -1,71 +1,96 @@
-import React from "react";
-import { BrowserRouter as Router, Route, Switch } from "react-router-dom";
+import { Route, Switch } from "wouter";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Toaster } from "@/components/ui/toaster";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
-// Core pages
-import Home from "./pages/Home";
-import AllCalculators from "./pages/AllCalculators";
-import Blog from "./pages/Blog";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
-import Privacy from "./pages/Privacy";
-import Terms from "./pages/Terms";
+// Pages
+import Home from "@/pages/Home";
+import AllCalculators from "@/pages/AllCalculators";
+import NotFound from "@/pages/not-found";
+import Blog from "@/pages/Blog";
+import About from "@/pages/About";
+import Contact from "@/pages/Contact";
+import Privacy from "@/pages/Privacy";
+import Terms from "@/pages/Terms";
 
-// Calculator pages
-import BMICalculator from "./calculators/HealthFitness/BMICalculator";
-import BMRCalculator from "./calculators/HealthFitness/BMRCalculator";
-import BodyFatCalculator from "./calculators/HealthFitness/BodyFatCalculator";
-import IdealWeightCalculator from "./calculators/HealthFitness/IdealWeightCalculator";
-import TDEECalculator from "./calculators/HealthFitness/TDEECalculator";
+// Category Pages
+import HealthFitness from "@/pages/categories/HealthFitness";
+import PregnancyFertility from "@/pages/categories/PregnancyFertility";
+import PeriodCycle from "@/pages/categories/PeriodCycle";
+import NutritionDiet from "@/pages/categories/NutritionDiet";
+import BeautyBody from "@/pages/categories/BeautyBody";
+import Finance from "@/pages/categories/Finance";
 
-import MacroCalculator from "./calculators/nutrition-diet/MacroCalculator";
+// Calculator Pages
+import BMICalculator from "@/pages/calculators/BMICalculator";
+import BMRCalculator from "@/pages/calculators/BMRCalculator";
+import BodyFatCalculator from "@/pages/calculators/BodyFatCalculator";
+import IdealWeightCalculator from "@/pages/calculators/IdealWeightCalculator";
+import TDEECalculator from "@/pages/calculators/TDEECalculator";
+import OvulationCalculator from "@/pages/calculators/OvulationCalculator";
+import DueDateCalculator from "@/pages/calculators/DueDateCalculator";
+import ConceptionCalculator from "@/pages/calculators/ConceptionCalculator";
+import PregnancyWeightGainCalculator from "@/pages/calculators/PregnancyWeightGainCalculator";
+import MacroCalculator from "@/pages/calculators/MacroCalculator";
+import CalorieCalculator from "@/pages/calculators/CalorieCalculator";
+import WaterIntakeCalculator from "@/pages/calculators/WaterIntakeCalculator";
 
-import CycleLengthCalculator from "./calculators/period-cycle/CycleLengthCalculator";
-import PeriodTracker from "./calculators/period-cycle/PeriodTracker";
-import PMSTracker from "./calculators/period-cycle/PMSTracker";
-import SafeDaysCalculator from "./calculators/period-cycle/SafeDaysCalculator";
-
-import ConceptionDateCalculator from "./calculators/pregnancy-fertility/ConceptionDateCalculator";
-import DueDateCalculator from "./calculators/pregnancy-fertility/DueDateCalculator";
-import KickCounter from "./calculators/pregnancy-fertility/KickCounter";
-import OvulationCalculator from "./calculators/pregnancy-fertility/OvulationCalculator";
-import PregnancyWeightGainCalculator from "./calculators/pregnancy-fertility/PregnancyWeightGainCalculator";
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 0,
+    },
+  },
+});
 
 function App() {
   return (
-    <Router>
-      <Switch>
-        {/* Main Routes */}
-        <Route exact path="/" component={Home} />
-        <Route path="/calculators" component={AllCalculators} />
-        <Route path="/blog" component={Blog} />
-        <Route path="/about" component={About} />
-        <Route path="/contact" component={Contact} />
-        <Route path="/privacy" component={Privacy} />
-        <Route path="/terms" component={Terms} />
-
-        {/* Calculator Routes */}
-        <Route
-          path="/calculators/healthfitness/bmi"
-          component={BMICalculator}
-        />
-        <Route
-          path="/calculators/healthfitness/bmr"
-          component={BMRCalculator}
-        />
-        <Route
-          path="/calculators/womenhealth/ovulation"
-          component={OvulationCalculator}
-        />
-        <Route
-          path="/calculators/womenhealth/duedate"
-          component={DueDateCalculator}
-        />
-        <Route
-          path="/calculators/womenhealth/period-tracker"
-          component={PeriodTracker}
-        />
-      </Switch>
-    </Router>
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider defaultTheme="light" storageKey="shecalculator-theme">
+        <div className="min-h-screen bg-background font-sans antialiased">
+          <Header />
+          <main>
+            <Switch>
+              <Route path="/" component={Home} />
+              <Route path="/calculators" component={AllCalculators} />
+              <Route path="/blog" component={Blog} />
+              <Route path="/about" component={About} />
+              <Route path="/contact" component={Contact} />
+              <Route path="/privacy" component={Privacy} />
+              <Route path="/terms" component={Terms} />
+              
+              {/* Category Pages */}
+              <Route path="/categories/health-fitness" component={HealthFitness} />
+              <Route path="/categories/pregnancy-fertility" component={PregnancyFertility} />
+              <Route path="/categories/period-cycle" component={PeriodCycle} />
+              <Route path="/categories/nutrition-diet" component={NutritionDiet} />
+              <Route path="/categories/beauty-body" component={BeautyBody} />
+              <Route path="/categories/finance" component={Finance} />
+              
+              {/* Calculator Pages */}
+              <Route path="/calculators/bmi" component={BMICalculator} />
+              <Route path="/calculators/bmr" component={BMRCalculator} />
+              <Route path="/calculators/body-fat" component={BodyFatCalculator} />
+              <Route path="/calculators/ideal-weight" component={IdealWeightCalculator} />
+              <Route path="/calculators/tdee" component={TDEECalculator} />
+              <Route path="/calculators/ovulation" component={OvulationCalculator} />
+              <Route path="/calculators/due-date" component={DueDateCalculator} />
+              <Route path="/calculators/conception" component={ConceptionCalculator} />
+              <Route path="/calculators/pregnancy-weight-gain" component={PregnancyWeightGainCalculator} />
+              <Route path="/calculators/macro" component={MacroCalculator} />
+              <Route path="/calculators/calorie" component={CalorieCalculator} />
+              <Route path="/calculators/water-intake" component={WaterIntakeCalculator} />
+              
+              <Route component={NotFound} />
+            </Switch>
+          </main>
+          <Footer />
+          <Toaster />
+        </div>
+      </ThemeProvider>
+    </QueryClientProvider>
   );
 }
 

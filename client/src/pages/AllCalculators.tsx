@@ -1,41 +1,31 @@
-import { useState } from "react";
 import { Link } from "wouter";
+import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
-import { getAllCalculators } from "@/config/calculators";
+import { calculators, categories } from "@/config/calculators";
 import { Search } from "lucide-react";
 
 export default function AllCalculators() {
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  
-  const allCalculators = getAllCalculators();
-  
-  const categories = [
-    { id: "all", name: "All Calculators" },
-    { id: "health-fitness", name: "Health & Fitness" },
-    { id: "pregnancy-fertility", name: "Pregnancy & Fertility" },
-    { id: "period-cycle", name: "Period & Cycle" },
-    { id: "nutrition-diet", name: "Nutrition & Diet" },
-    { id: "beauty-body", name: "Beauty & Body" },
-    { id: "finance", name: "Finance" },
-  ];
+  const [selectedCategory, setSelectedCategory] = useState("all");
 
-  const filteredCalculators = allCalculators.filter((calculator) => {
+  const filteredCalculators = calculators.filter(calculator => {
     const matchesSearch = calculator.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         calculator.description.toLowerCase().includes(searchTerm.toLowerCase());
+                         calculator.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         calculator.keywords.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory = selectedCategory === "all" || calculator.category === selectedCategory;
+    
     return matchesSearch && matchesCategory;
   });
 
   return (
     <>
       <SEO
-        title="All Calculators - Complete Collection of Women's Health & Lifestyle Tools"
-        description="Browse our complete collection of calculators for women's health, pregnancy, fitness, nutrition, beauty, and finance. Find the perfect tool for your needs."
-        keywords="women calculators, health calculators, pregnancy calculators, fitness tools, nutrition calculators, beauty calculators, finance calculators"
+        title="All Calculators - Complete Collection for Women's Health & Lifestyle"
+        description="Browse our complete collection of 20+ specialized calculators for women's health, fitness, pregnancy, nutrition, beauty, and finance. Find the perfect calculator for your needs."
+        keywords="women calculators, health calculators, pregnancy calculators, fitness calculators, nutrition calculators, finance calculators"
       />
 
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-12">
@@ -46,15 +36,14 @@ export default function AllCalculators() {
               All Calculators
             </h1>
             <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-              Explore our complete collection of {allCalculators.length} calculators designed specifically for women's health, lifestyle, and financial needs.
+              Explore our complete collection of specialized calculators designed for women's unique health, lifestyle, and financial needs.
             </p>
           </div>
 
           {/* Search and Filter */}
-          <div className="mb-8 space-y-4">
-            {/* Search */}
-            <div className="relative max-w-md mx-auto">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5" />
+          <div className="mb-8 flex flex-col md:flex-row gap-4">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-3 text-gray-400" size={20} />
               <Input
                 type="text"
                 placeholder="Search calculators..."
@@ -63,16 +52,20 @@ export default function AllCalculators() {
                 className="pl-10"
               />
             </div>
-
-            {/* Category Filter */}
-            <div className="flex flex-wrap justify-center gap-2">
-              {categories.map((category) => (
+            <div className="flex flex-wrap gap-2">
+              <Button
+                variant={selectedCategory === "all" ? "default" : "outline"}
+                onClick={() => setSelectedCategory("all")}
+                size="sm"
+              >
+                All Categories
+              </Button>
+              {Object.entries(categories).map(([key, category]) => (
                 <Button
-                  key={category.id}
-                  variant={selectedCategory === category.id ? "default" : "outline"}
+                  key={key}
+                  variant={selectedCategory === key ? "default" : "outline"}
+                  onClick={() => setSelectedCategory(key)}
                   size="sm"
-                  onClick={() => setSelectedCategory(category.id)}
-                  className="transition-colors duration-200"
                 >
                   {category.name}
                 </Button>
@@ -81,95 +74,99 @@ export default function AllCalculators() {
           </div>
 
           {/* Results Count */}
-          <div className="text-center mb-8">
-            <p className="text-gray-600 dark:text-gray-400">
-              Showing {filteredCalculators.length} calculator{filteredCalculators.length !== 1 ? 's' : ''}
-              {selectedCategory !== "all" && ` in ${categories.find(c => c.id === selectedCategory)?.name}`}
-              {searchTerm && ` matching "${searchTerm}"`}
-            </p>
-          </div>
+          <p className="text-gray-600 dark:text-gray-400 mb-6">
+            Showing {filteredCalculators.length} of {calculators.length} calculators
+          </p>
 
           {/* Calculators Grid */}
-          {filteredCalculators.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {filteredCalculators.map((calculator) => {
-                const IconComponent = calculator.icon;
-                return (
-                  <Link key={calculator.id} href={calculator.href}>
-                    <Card className="h-full hover:shadow-lg transition-all duration-300 group hover:border-primary/20 dark:hover:border-primary/40 cursor-pointer hover:scale-105">
-                      <CardContent className="p-6 text-center">
-                        <div className={`w-16 h-16 ${calculator.color} rounded-full flex items-center justify-center mb-4 mx-auto group-hover:scale-110 transition-transform duration-300`}>
-                          <IconComponent className="h-8 w-8" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12">
+            {filteredCalculators.map((calculator) => {
+              const IconComponent = calculator.icon;
+              const category = categories[calculator.category as keyof typeof categories];
+              
+              return (
+                <Link key={calculator.id} href={calculator.href}>
+                  <Card className="h-full hover:shadow-lg transition-all duration-300 group hover:border-primary/20 dark:hover:border-primary/40 cursor-pointer hover:scale-105">
+                    <CardContent className="p-6 text-center">
+                      <div className={`w-16 h-16 ${calculator.color} rounded-full flex items-center justify-center mb-4 mx-auto group-hover:scale-110 transition-transform duration-300`}>
+                        <IconComponent className="h-8 w-8" />
+                      </div>
+                      <div className="mb-2">
+                        <span className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">
+                          {category?.name}
+                        </span>
+                      </div>
+                      <h3 className="font-semibold text-gray-900 dark:text-gray-100 mb-2 group-hover:text-primary transition-colors">
+                        {calculator.name}
+                      </h3>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">
+                        {calculator.description}
+                      </p>
+                      {calculator.featured && (
+                        <div className="mt-2">
+                          <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-primary text-white">
+                            Popular
+                          </span>
                         </div>
-                        <h3 className="font-semibold text-gray-900 dark:text-gray-100 mb-2 group-hover:text-primary transition-colors">
-                          {calculator.name}
-                        </h3>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
-                          {calculator.description}
-                        </p>
-                        {calculator.featured && (
-                          <div className="mt-2">
-                            <span className="inline-block px-2 py-1 text-xs font-semibold text-primary bg-primary-100 dark:bg-primary-900 rounded-full">
-                              Featured
-                            </span>
-                          </div>
-                        )}
-                      </CardContent>
-                    </Card>
-                  </Link>
-                );
-              })}
-            </div>
-          ) : (
+                      )}
+                    </CardContent>
+                  </Card>
+                </Link>
+              );
+            })}
+          </div>
+
+          {/* No Results */}
+          {filteredCalculators.length === 0 && (
             <div className="text-center py-12">
-              <div className="text-gray-400 mb-4">
-                <Search className="h-16 w-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">
-                No calculators found
-              </h3>
-              <p className="text-gray-600 dark:text-gray-400 mb-4">
-                Try adjusting your search terms or category filter.
-              </p>
-              <Button
-                onClick={() => {
-                  setSearchTerm("");
-                  setSelectedCategory("all");
-                }}
-                variant="outline"
-              >
+              <p className="text-gray-500 dark:text-gray-400 mb-4">No calculators found matching your search.</p>
+              <Button onClick={() => { setSearchTerm(""); setSelectedCategory("all"); }}>
                 Clear Filters
               </Button>
             </div>
           )}
 
-          {/* Categories Overview */}
-          <div className="mt-16">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-8 text-center">
-              Browse by Category
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {categories.slice(1).map((category) => {
-                const categoryCalculators = allCalculators.filter(calc => calc.category === category.id);
-                return (
-                  <Card key={category.id} className="hover:shadow-lg transition-shadow duration-300">
-                    <CardContent className="p-6">
-                      <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">
-                        {category.name}
-                      </h3>
-                      <p className="text-gray-600 dark:text-gray-400 mb-4">
-                        {categoryCalculators.length} calculator{categoryCalculators.length !== 1 ? 's' : ''} available
-                      </p>
-                      <Link href={`/category/${category.id}`}>
-                        <Button variant="outline" size="sm">
-                          View Category
-                        </Button>
-                      </Link>
-                    </CardContent>
-                  </Card>
-                );
-              })}
-            </div>
+          {/* Category Information */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-16">
+            <Card>
+              <CardContent className="p-8">
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">
+                  Why SheCalculator?
+                </h2>
+                <div className="prose dark:prose-invert max-w-none">
+                  <p className="text-gray-600 dark:text-gray-400 mb-4">
+                    We created SheCalculator specifically for women because we understand that women have unique health, lifestyle, and financial considerations that general calculators often overlook.
+                  </p>
+                  <ul className="text-gray-600 dark:text-gray-400 space-y-2">
+                    <li>• Specialized calculations for women's physiology</li>
+                    <li>• Consideration for hormonal fluctuations</li>
+                    <li>• Pregnancy and fertility-focused tools</li>
+                    <li>• Financial planning for women's life events</li>
+                    <li>• Beauty and wellness tracking features</li>
+                  </ul>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-8">
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">
+                  How to Use Our Calculators
+                </h2>
+                <div className="prose dark:prose-invert max-w-none">
+                  <p className="text-gray-600 dark:text-gray-400 mb-4">
+                    Our calculators are designed to be simple, accurate, and informative:
+                  </p>
+                  <ol className="text-gray-600 dark:text-gray-400 space-y-2">
+                    <li>1. Choose the calculator that matches your needs</li>
+                    <li>2. Enter your information accurately</li>
+                    <li>3. Review your personalized results</li>
+                    <li>4. Read the recommendations and insights</li>
+                    <li>5. Bookmark for future use or tracking</li>
+                  </ol>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </div>
