@@ -153,10 +153,6 @@ export default function Privacy() {
                       <p className="text-sm">For anonymous usage statistics. You can opt out using Google's tools.</p>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-gray-900 dark:text-gray-100">Google AdSense</h4>
-                      <p className="text-sm">For displaying relevant advertisements. Ads are not based on your health calculations.</p>
-                    </div>
-                    <div>
                       <h4 className="font-semibold text-gray-900 dark:text-gray-100">Email Service Providers</h4>
                       <p className="text-sm">For sending newsletters and support responses to consenting users.</p>
                     </div>

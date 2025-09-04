@@ -10,7 +10,7 @@ export const siteConfig = {
   },
   adsense: {
     client: "ca-pub-xxxxxxxxxx",
-    enabled: true
+    enabled: false
   },
   analytics: {
     googleAnalytics: process.env.VITE_GA_MEASUREMENT_ID || "",
