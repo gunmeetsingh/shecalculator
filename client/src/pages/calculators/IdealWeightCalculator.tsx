@@ -257,7 +257,7 @@ export default function IdealWeightCalculator() {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
                       <div>
                         <h4 className="font-semibold text-gray-900 dark:text-gray-100">Small Frame</h4>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">Wrist < 6.25 inches (15.9 cm)</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-400">Wrist &lt; 6.25 inches (15.9 cm)</p>
                       </div>
                       <div>
                         <h4 className="font-semibold text-gray-900 dark:text-gray-100">Medium Frame</h4>
@@ -265,7 +265,7 @@ export default function IdealWeightCalculator() {
                       </div>
                       <div>
                         <h4 className="font-semibold text-gray-900 dark:text-gray-100">Large Frame</h4>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">Wrist > 6.75 inches (17.1 cm)</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-400">Wrist &gt; 6.75 inches (17.1 cm)</p>
                       </div>
                     </div>
                   </div>

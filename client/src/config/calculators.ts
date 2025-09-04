@@ -10,7 +10,7 @@ import {
   Ruler, 
   Activity, 
   Target,
-  Venus,
+  Flower,
   CalendarDays,
   Droplets,
   Clock,
@@ -88,7 +88,7 @@ export const calculators: Calculator[] = [
     description: "Track your fertility window and ovulation dates",
     category: "pregnancy-fertility",
     href: "/calculators/ovulation",
-    icon: Venus,
+    icon: Flower,
     color: "bg-primary-100 dark:bg-primary-900 text-primary-500",
     keywords: "ovulation calculator, fertility window, fertile days, conception",
     featured: true

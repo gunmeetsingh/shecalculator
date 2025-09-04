@@ -127,7 +127,7 @@ export default function IdealWeightCalculator() {
                     </SelectContent>
                   </Select>
                   <p className="text-sm text-gray-500 mt-1">
-                    Small: Wrist circumference < 6 inches | Medium: 6-6.25 inches | Large: > 6.25 inches
+                    Small: Wrist circumference &lt; 6 inches | Medium: 6-6.25 inches | Large: &gt; 6.25 inches
                   </p>
                 </div>
 

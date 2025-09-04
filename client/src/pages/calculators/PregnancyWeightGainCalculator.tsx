@@ -365,7 +365,7 @@ export default function PregnancyWeightGainCalculator() {
                     <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Weight Gain Guidelines by BMI</h3>
                     <div className="space-y-3">
                       <div className="bg-blue-50 dark:bg-blue-900 p-4 rounded-lg">
-                        <h4 className="font-semibold text-blue-800 dark:text-blue-200">Underweight (BMI < 18.5)</h4>
+                        <h4 className="font-semibold text-blue-800 dark:text-blue-200">Underweight (BMI &lt; 18.5)</h4>
                         <p className="text-sm text-blue-700 dark:text-blue-300">Recommended: 12.5-18 kg total</p>
                       </div>
                       <div className="bg-green-50 dark:bg-green-900 p-4 rounded-lg">
