@@ -252,7 +252,7 @@ export default function Home() {
                       <div className="space-y-1 text-sm">
                         <div className="flex justify-between">
                           <span className="text-gray-600 dark:text-gray-400">Underweight:</span>
-                          <span className="text-blue-600 dark:text-blue-400">< 18.5</span>
+                          <span className="text-blue-600 dark:text-blue-400">&lt; 18.5</span>
                         </div>
                         <div className="flex justify-between bg-green-100 dark:bg-green-900 px-2 py-1 rounded">
                           <span className="text-gray-600 dark:text-gray-400">Normal:</span>
