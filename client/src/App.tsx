@@ -50,6 +50,7 @@ import ChildcareCostCalculator from "@/pages/calculators/ChildcareCostCalculator
 import EducationSavingsCalculator from "@/pages/calculators/EducationSavingsCalculator";
 import WeddingBudgetCalculator from "@/pages/calculators/WeddingBudgetCalculator";
 import BlogPostPage from "@/pages/blog/BlogPostPage";
+import HealthGuideDetailPage from "@/pages/health-guides/HealthGuideDetailPage";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -78,6 +79,7 @@ function App() {
               <Route path="/faq" component={FAQ} />
               <Route path="/support" component={Support} />
               <Route path="/health-guides" component={HealthGuides} />
+              <Route path="/health-guides/:slug" component={HealthGuideDetailPage} />
               <Route path="/cookie-policy" component={CookiePolicy} />
               <Route path="/disclaimer" component={Disclaimer} />
               

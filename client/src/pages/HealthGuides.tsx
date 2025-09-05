@@ -1,3 +1,4 @@
+import { Link } from "wouter";
 import SEO from "@/components/SEO";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -12,69 +13,30 @@ import {
   Clock,
   Star
 } from "lucide-react";
+import { getAllHealthGuides } from "@/content/health-guides";
 
-const healthGuides = [
-  {
-    id: 1,
-    title: "Understanding Your BMI and What It Means",
-    description: "Learn how to interpret your BMI results and understand the limitations of BMI as a health indicator.",
-    category: "Health & Fitness",
-    icon: Heart,
-    readTime: "5 min",
-    color: "from-red-50 to-pink-50 dark:from-red-900/20 dark:to-pink-900/20",
-    topics: ["BMI calculation", "Health ranges", "Limitations", "Alternatives"]
-  },
-  {
-    id: 2,
-    title: "Menstrual Cycle Tracking: A Complete Guide",
-    description: "Master the art of cycle tracking to understand your body's patterns and optimize your health.",
-    category: "Period & Cycle",
-    icon: Calendar,
-    readTime: "8 min",
-    color: "from-purple-50 to-indigo-50 dark:from-purple-900/20 dark:to-indigo-900/20",
-    topics: ["Cycle phases", "Tracking methods", "Pattern recognition", "Health insights"]
-  },
-  {
-    id: 3,
-    title: "Pregnancy Planning: Preparing Your Body",
-    description: "Essential steps to prepare your body and mind for a healthy pregnancy journey.",
-    category: "Pregnancy & Fertility",
-    icon: Baby,
-    readTime: "10 min",
-    color: "from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20",
-    topics: ["Preconception health", "Nutrition", "Lifestyle changes", "Medical checkups"]
-  },
-  {
-    id: 4,
-    title: "Nutrition for Women's Health",
-    description: "Understand the unique nutritional needs of women throughout different life stages.",
-    category: "Nutrition & Diet",
-    icon: Apple,
-    readTime: "7 min",
-    color: "from-orange-50 to-yellow-50 dark:from-orange-900/20 dark:to-yellow-900/20",
-    topics: ["Essential nutrients", "Life stage needs", "Meal planning", "Supplements"]
-  },
-  {
-    id: 5,
-    title: "Body Composition vs. Weight",
-    description: "Why body fat percentage matters more than the number on the scale for health assessment.",
-    category: "Beauty & Body",
-    icon: Sparkles,
-    readTime: "6 min",
-    color: "from-pink-50 to-rose-50 dark:from-pink-900/20 dark:to-rose-900/20",
-    topics: ["Body composition", "Muscle vs. fat", "Measurement methods", "Health goals"]
-  },
-  {
-    id: 6,
-    title: "Financial Wellness for Women",
-    description: "Build financial confidence with strategies designed for women's unique financial challenges.",
-    category: "Finance",
-    icon: DollarSign,
-    readTime: "9 min",
-    color: "from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20",
-    topics: ["Budgeting", "Investing", "Career gaps", "Retirement planning"]
-  }
-];
+// Icon mapping for categories
+const categoryIcons = {
+  "Health & Fitness": Heart,
+  "Period & Cycle": Calendar,
+  "Pregnancy & Fertility": Baby,
+  "Nutrition & Diet": Apple,
+  "Beauty & Body": Sparkles,
+  "Finance": DollarSign,
+};
+
+// Color mapping for categories
+const categoryColors = {
+  "Health & Fitness": "from-red-50 to-pink-50 dark:from-red-900/20 dark:to-pink-900/20",
+  "Period & Cycle": "from-purple-50 to-indigo-50 dark:from-purple-900/20 dark:to-indigo-900/20",
+  "Pregnancy & Fertility": "from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20",
+  "Nutrition & Diet": "from-orange-50 to-yellow-50 dark:from-orange-900/20 dark:to-yellow-900/20",
+  "Beauty & Body": "from-pink-50 to-rose-50 dark:from-pink-900/20 dark:to-rose-900/20",
+  "Finance": "from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20",
+};
+
+// Get health guides from content system
+const healthGuides = getAllHealthGuides();
 
 export default function HealthGuides() {
   return (
@@ -126,10 +88,12 @@ export default function HealthGuides() {
           {/* Health Guides Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {healthGuides.map((guide) => {
-              const IconComponent = guide.icon;
+              const IconComponent = categoryIcons[guide.category as keyof typeof categoryIcons] || Heart;
+              const colorClass = categoryColors[guide.category as keyof typeof categoryColors] || categoryColors["Health & Fitness"];
+              
               return (
-                <Card key={guide.id} className="overflow-hidden hover:shadow-xl transition-all duration-300 group">
-                  <div className={`h-4 bg-gradient-to-r ${guide.color}`}></div>
+                <Card key={guide.slug} className="overflow-hidden hover:shadow-xl transition-all duration-300 group">
+                  <div className={`h-4 bg-gradient-to-r ${colorClass}`}></div>
                   <CardContent className="p-6">
                     <div className="flex items-center mb-4">
                       <div className="p-2 bg-gray-100 dark:bg-gray-800 rounded-lg mr-3">
@@ -141,7 +105,7 @@ export default function HealthGuides() {
                         </span>
                         <div className="flex items-center text-xs text-gray-500 dark:text-gray-400 mt-1">
                           <Clock className="h-3 w-3 mr-1" />
-                          {guide.readTime}
+                          {guide.readTime} min
                         </div>
                       </div>
                     </div>
@@ -175,13 +139,15 @@ export default function HealthGuides() {
                       </div>
                     </div>
                     
-                    <Button 
-                      variant="outline" 
-                      className="w-full group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all"
-                    >
-                      Read Guide
-                      <ArrowRight className="ml-2 h-4 w-4" />
-                    </Button>
+                    <Link href={`/health-guides/${guide.slug}`}>
+                      <Button 
+                        variant="outline" 
+                        className="w-full group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all"
+                      >
+                        Read Guide
+                        <ArrowRight className="ml-2 h-4 w-4" />
+                      </Button>
+                    </Link>
                   </CardContent>
                 </Card>
               );
