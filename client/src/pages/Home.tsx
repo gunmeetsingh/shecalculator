@@ -229,13 +229,6 @@ export default function Home() {
                 </form>
               </CardContent>
 
-              {/* Adsense Slot */}
-              <div className="bg-gray-50 dark:bg-gray-700 px-8 py-6 border-t border-gray-200 dark:border-gray-600">
-                <div className="bg-gray-200 dark:bg-gray-600 rounded p-4 text-center text-xs text-gray-500">
-                  Advertisement Space (336x280) - Results Area
-                </div>
-              </div>
-
               {/* Result Display */}
               {bmiResult && (
                 <div className="bg-gradient-to-r from-green-50 to-green-100 dark:from-green-900 dark:to-green-800 p-8 border-t border-gray-200 dark:border-gray-600">
@@ -400,13 +393,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-
-        {/* Sidebar Adsense */}
-        <div className="fixed right-4 top-1/2 transform -translate-y-1/2 w-72 hidden xl:block z-40">
-          <div className="bg-gray-200 dark:bg-gray-700 rounded-lg p-4 text-center text-xs text-gray-500">
-            Advertisement Space (300x600) - Sidebar
-          </div>
-        </div>
       </div>
     </>
   );

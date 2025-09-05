@@ -48,13 +48,6 @@ export default function CalculatorResultDisplay({ result, title }: CalculatorRes
         </CardContent>
       </Card>
 
-      {/* Adsense Slot */}
-      <div className="bg-gray-100 dark:bg-gray-800 rounded-lg p-4 text-center">
-        <div className="bg-gray-200 dark:bg-gray-700 rounded p-4 text-xs text-gray-500">
-          Advertisement Space (336x280) - Results Area
-        </div>
-      </div>
-
       {/* Recommendations */}
       {result.recommendations && result.recommendations.length > 0 && (
         <Card>
