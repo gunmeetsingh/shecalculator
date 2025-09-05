@@ -149,17 +149,19 @@ export default function Blog() {
             {filteredPosts.slice(1).map((post) => (
               <Card
                 key={post.slug}
-                className="overflow-hidden hover:shadow-xl transition-shadow duration-300 h-full"
+                className="overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col"
               >
                 {post.featuredImage && (
-                  <img
-                    src={post.featuredImage.src}
-                    alt={post.featuredImage.alt}
-                    className="w-full h-48 object-cover"
-                  />
+                  <div className="flex-shrink-0">
+                    <img
+                      src={post.featuredImage.src}
+                      alt={post.featuredImage.alt}
+                      className="w-full h-48 object-cover"
+                    />
+                  </div>
                 )}
-                <CardContent className="p-6 flex flex-col h-full">
-                  <div className="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-2">
+                <CardContent className="p-6 flex flex-col flex-grow">
+                  <div className="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-3">
                     <span className="bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-2 py-1 rounded text-xs font-medium mr-3 capitalize">
                       {post.category.replace("-", " ")}
                     </span>
@@ -171,17 +173,17 @@ export default function Blog() {
                   <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3 hover:text-primary transition-colors duration-200">
                     <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                   </h3>
-                  <p className="text-gray-600 dark:text-gray-400 mb-4 line-clamp-3">
+                  <p className="text-gray-600 dark:text-gray-400 mb-6 flex-grow leading-relaxed">
                     {post.excerpt}
                   </p>
-                  <div className="flex items-center justify-between mt-auto">
+                  <div className="flex items-center justify-between pt-4 border-t border-gray-200 dark:border-gray-700 mt-auto">
                     <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
                       <Clock className="mr-1" size={14} />
                       <span>{post.readTime} min read</span>
                     </div>
                     <Link
                       href={`/blog/${post.slug}`}
-                      className="text-primary hover:text-primary-600 font-semibold transition-colors duration-200"
+                      className="text-primary hover:text-primary-600 font-semibold transition-colors duration-200 text-sm"
                     >
                       Read More →
                     </Link>
