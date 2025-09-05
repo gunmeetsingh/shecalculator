@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Calculator, Facebook, Twitter, Instagram } from "lucide-react";
+import { Calculator } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -14,20 +14,9 @@ export default function Footer() {
                 SheCalculator
               </h3>
             </div>
-            <p className="text-gray-400 mb-4">
+            <p className="text-gray-400">
               Empowering women with smart calculators for health, lifestyle, and financial decisions.
             </p>
-            <div className="flex space-x-4">
-              <a href="#" className="text-gray-400 hover:text-white transition-colors duration-200">
-                <Facebook size={20} />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors duration-200">
-                <Twitter size={20} />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors duration-200">
-                <Instagram size={20} />
-              </a>
-            </div>
           </div>
 
           {/* Quick Links */}
@@ -47,9 +36,9 @@ export default function Footer() {
             <h4 className="text-white font-semibold mb-4">Resources</h4>
             <ul className="space-y-2">
               <li><Link href="/blog" className="text-gray-400 hover:text-white transition-colors duration-200">Blog</Link></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors duration-200">Health Guides</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors duration-200">FAQ</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors duration-200">Support</a></li>
+              <li><Link href="/health-guides" className="text-gray-400 hover:text-white transition-colors duration-200">Health Guides</Link></li>
+              <li><Link href="/faq" className="text-gray-400 hover:text-white transition-colors duration-200">FAQ</Link></li>
+              <li><Link href="/support" className="text-gray-400 hover:text-white transition-colors duration-200">Support</Link></li>
               <li><Link href="/contact" className="text-gray-400 hover:text-white transition-colors duration-200">Contact</Link></li>
             </ul>
           </div>
@@ -61,8 +50,8 @@ export default function Footer() {
               <li><Link href="/about" className="text-gray-400 hover:text-white transition-colors duration-200">About Us</Link></li>
               <li><Link href="/privacy" className="text-gray-400 hover:text-white transition-colors duration-200">Privacy Policy</Link></li>
               <li><Link href="/terms" className="text-gray-400 hover:text-white transition-colors duration-200">Terms of Service</Link></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors duration-200">Cookie Policy</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors duration-200">Disclaimer</a></li>
+              <li><Link href="/cookie-policy" className="text-gray-400 hover:text-white transition-colors duration-200">Cookie Policy</Link></li>
+              <li><Link href="/disclaimer" className="text-gray-400 hover:text-white transition-colors duration-200">Disclaimer</Link></li>
             </ul>
           </div>
         </div>

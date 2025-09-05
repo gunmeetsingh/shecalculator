@@ -14,6 +14,11 @@ import About from "@/pages/About";
 import Contact from "@/pages/Contact";
 import Privacy from "@/pages/Privacy";
 import Terms from "@/pages/Terms";
+import FAQ from "@/pages/FAQ";
+import Support from "@/pages/Support";
+import HealthGuides from "@/pages/HealthGuides";
+import CookiePolicy from "@/pages/CookiePolicy";
+import Disclaimer from "@/pages/Disclaimer";
 
 // Category Pages
 import HealthFitness from "@/pages/categories/HealthFitness";
@@ -70,6 +75,11 @@ function App() {
               <Route path="/contact" component={Contact} />
               <Route path="/privacy" component={Privacy} />
               <Route path="/terms" component={Terms} />
+              <Route path="/faq" component={FAQ} />
+              <Route path="/support" component={Support} />
+              <Route path="/health-guides" component={HealthGuides} />
+              <Route path="/cookie-policy" component={CookiePolicy} />
+              <Route path="/disclaimer" component={Disclaimer} />
               
               {/* Category Pages */}
               <Route path="/categories/health-fitness" component={HealthFitness} />
