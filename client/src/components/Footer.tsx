@@ -95,14 +95,14 @@ export default function Footer() {
                   FAQ
                 </Link>
               </li>
-              <li>
+              {/* <li>
                 <Link
                   href="/support"
                   className="text-gray-400 hover:text-white transition-colors duration-200"
                 >
                   Support
                 </Link>
-              </li>
+              </li> */}
               {/*
               <li><Link href="/contact" className="text-gray-400 hover:text-white transition-colors duration-200">Contact</Link></li> */}
             </ul>
