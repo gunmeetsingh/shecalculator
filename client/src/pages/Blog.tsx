@@ -19,11 +19,17 @@ export default function Blog() {
       post.excerpt.toLowerCase().includes(searchTerm.toLowerCase()) ||
       post.category.toLowerCase().includes(searchTerm.toLowerCase());
     
-    // Convert category from kebab-case to Title Case for comparison
-    const postCategoryFormatted = post.category
-      .split('-')
-      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-      .join(' ');
+    // Create mapping from kebab-case to Title Case with "&"
+    const categoryMapping: { [key: string]: string } = {
+      "health-fitness": "Health & Fitness",
+      "pregnancy-fertility": "Pregnancy & Fertility", 
+      "period-cycle": "Period & Cycle",
+      "nutrition-diet": "Nutrition & Diet",
+      "beauty-body": "Beauty & Body",
+      "finance": "Finance"
+    };
+    
+    const postCategoryFormatted = categoryMapping[post.category] || post.category;
     
     const matchesCategory =
       selectedCategory === "All" || postCategoryFormatted === selectedCategory;
