@@ -17,15 +17,18 @@ export default function Header() {
   // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
         setIsDropdownOpen(false);
       }
     };
 
     if (isDropdownOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
+      document.addEventListener("mousedown", handleClickOutside);
       return () => {
-        document.removeEventListener('mousedown', handleClickOutside);
+        document.removeEventListener("mousedown", handleClickOutside);
       };
     }
   }, [isDropdownOpen]);
@@ -62,16 +65,19 @@ export default function Header() {
           {/* Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
             <div className="relative" ref={dropdownRef}>
-              <button 
+              <button
                 className="flex items-center text-gray-700 dark:text-gray-300 hover:text-primary transition-colors duration-200"
                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                 aria-expanded={isDropdownOpen}
                 aria-haspopup="true"
               >
                 All Calculators
-                <ChevronDown className={`ml-1 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} size={16} />
+                <ChevronDown
+                  className={`ml-1 transition-transform duration-200 ${isDropdownOpen ? "rotate-180" : ""}`}
+                  size={16}
+                />
               </button>
-              
+
               {isDropdownOpen && (
                 <div className="absolute top-full left-0 mt-2 w-[900px] bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 z-50 max-h-[80vh] overflow-y-auto">
                   {/* Header */}
@@ -80,7 +86,8 @@ export default function Header() {
                       All Calculator Categories
                     </h3>
                     <p className="text-sm text-gray-600 dark:text-gray-400">
-                      Choose from our comprehensive collection of women's health and lifestyle calculators
+                      Choose from our comprehensive collection of women's health
+                      and lifestyle calculators
                     </p>
                   </div>
 
@@ -92,8 +99,12 @@ export default function Header() {
                         <div key={category.slug} className="space-y-3">
                           {/* Category Header */}
                           <div className="flex items-center mb-3">
-                            <div className={`p-2 rounded-lg ${category.bgColor} mr-3`}>
-                              <IconComponent className={`h-5 w-5 ${category.iconColor}`} />
+                            <div
+                              className={`p-2 rounded-lg ${category.bgColor} mr-3`}
+                            >
+                              <IconComponent
+                                className={`h-5 w-5 ${category.iconColor}`}
+                              />
                             </div>
                             <div>
                               <h4 className="font-semibold text-gray-900 dark:text-gray-100 text-sm">
@@ -110,28 +121,34 @@ export default function Header() {
                             {category.calculators.slice(0, 4).map((calc) => {
                               const CalcIcon = calc.icon;
                               return (
-                                <Link 
-                                  key={calc.slug} 
-                                  href={calc.path.replace('/calculator/', '/calculators/')}
+                                <Link
+                                  key={calc.slug}
+                                  href={calc.path.replace(
+                                    "/calculator/",
+                                    "/calculators/",
+                                  )}
                                   className="flex items-center p-2 rounded-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-150 group"
                                   onClick={() => setIsDropdownOpen(false)}
                                 >
-                                  <CalcIcon className={`h-4 w-4 ${calc.iconColor} mr-2 flex-shrink-0`} />
+                                  <CalcIcon
+                                    className={`h-4 w-4 ${calc.iconColor} mr-2 flex-shrink-0`}
+                                  />
                                   <span className="text-sm text-gray-700 dark:text-gray-300 group-hover:text-primary transition-colors line-clamp-1">
                                     {calc.name}
                                   </span>
                                 </Link>
                               );
                             })}
-                            
+
                             {category.calculators.length > 4 && (
-                              <Link 
+                              <Link
                                 href={`/categories/${category.slug}`}
                                 className="flex items-center p-2 rounded-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-150 text-primary"
                                 onClick={() => setIsDropdownOpen(false)}
                               >
                                 <span className="text-sm font-medium">
-                                  +{category.calculators.length - 4} more calculators →
+                                  +{category.calculators.length - 4} more
+                                  calculators →
                                 </span>
                               </Link>
                             )}
@@ -143,41 +160,32 @@ export default function Header() {
 
                   {/* Footer */}
                   <div className="border-t border-gray-200 dark:border-gray-700 p-4 bg-gray-50 dark:bg-gray-750">
-                    <Link 
-                      href="/calculators" 
+                    <Link
+                      href="/calculators"
                       className="flex items-center justify-center w-full text-primary hover:text-primary-600 font-medium text-sm py-2 px-4 rounded-md hover:bg-primary-50 dark:hover:bg-primary-900/20 transition-colors duration-150"
                       onClick={() => setIsDropdownOpen(false)}
                     >
-                      View All {categories.reduce((total, cat) => total + cat.calculators.length, 0)} Calculators →
+                      View All{" "}
+                      {categories.reduce(
+                        (total, cat) => total + cat.calculators.length,
+                        0,
+                      )}{" "}
+                      Calculators →
                     </Link>
                   </div>
                 </div>
               )}
             </div>
 
-            <Link 
-              href="/blog" 
+            <Link
+              href="/blog"
               className={`transition-colors duration-200 ${
-                isActive('/blog') ? 'text-primary' : 'text-gray-700 dark:text-gray-300 hover:text-primary'
+                isActive("/blog")
+                  ? "text-primary"
+                  : "text-gray-700 dark:text-gray-300 hover:text-primary"
               }`}
             >
               Blog
-            </Link>
-            <Link 
-              href="/about" 
-              className={`transition-colors duration-200 ${
-                isActive('/about') ? 'text-primary' : 'text-gray-700 dark:text-gray-300 hover:text-primary'
-              }`}
-            >
-              About
-            </Link>
-            <Link 
-              href="/contact" 
-              className={`transition-colors duration-200 ${
-                isActive('/contact') ? 'text-primary' : 'text-gray-700 dark:text-gray-300 hover:text-primary'
-              }`}
-            >
-              Contact
             </Link>
           </nav>
 
@@ -209,10 +217,18 @@ export default function Header() {
         {isMobileMenuOpen && (
           <div className="md:hidden py-4 border-t border-gray-200 dark:border-gray-700">
             <nav className="flex flex-col space-y-2">
-              <Link href="/calculators" className="text-gray-700 dark:text-gray-300 hover:text-primary py-2">All Calculators</Link>
-              <Link href="/blog" className="text-gray-700 dark:text-gray-300 hover:text-primary py-2">Blog</Link>
-              <Link href="/about" className="text-gray-700 dark:text-gray-300 hover:text-primary py-2">About</Link>
-              <Link href="/contact" className="text-gray-700 dark:text-gray-300 hover:text-primary py-2">Contact</Link>
+              <Link
+                href="/calculators"
+                className="text-gray-700 dark:text-gray-300 hover:text-primary py-2"
+              >
+                All Calculators
+              </Link>
+              <Link
+                href="/blog"
+                className="text-gray-700 dark:text-gray-300 hover:text-primary py-2"
+              >
+                Blog
+              </Link>
             </nav>
           </div>
         )}
