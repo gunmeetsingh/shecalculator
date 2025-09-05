@@ -36,6 +36,14 @@ import PregnancyWeightGainCalculator from "@/pages/calculators/PregnancyWeightGa
 import MacroCalculator from "@/pages/calculators/MacroCalculator";
 import CalorieCalculator from "@/pages/calculators/CalorieCalculator";
 import WaterIntakeCalculator from "@/pages/calculators/WaterIntakeCalculator";
+import PeriodTracker from "@/pages/calculators/PeriodTracker";
+import CycleLengthCalculator from "@/pages/calculators/CycleLengthCalculator";
+import WaistHipRatioCalculator from "@/pages/calculators/WaistHipRatioCalculator";
+import HairGrowthCalculator from "@/pages/calculators/HairGrowthCalculator";
+import MaternityLeavePayCalculator from "@/pages/calculators/MaternityLeavePayCalculator";
+import ChildcareCostCalculator from "@/pages/calculators/ChildcareCostCalculator";
+import EducationSavingsCalculator from "@/pages/calculators/EducationSavingsCalculator";
+import WeddingBudgetCalculator from "@/pages/calculators/WeddingBudgetCalculator";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -82,6 +90,14 @@ function App() {
               <Route path="/calculators/macro" component={MacroCalculator} />
               <Route path="/calculators/calorie" component={CalorieCalculator} />
               <Route path="/calculators/water-intake" component={WaterIntakeCalculator} />
+              <Route path="/calculators/period-tracker" component={PeriodTracker} />
+              <Route path="/calculators/cycle-length" component={CycleLengthCalculator} />
+              <Route path="/calculators/waist-hip-ratio" component={WaistHipRatioCalculator} />
+              <Route path="/calculators/hair-growth" component={HairGrowthCalculator} />
+              <Route path="/calculators/maternity-leave-pay" component={MaternityLeavePayCalculator} />
+              <Route path="/calculators/childcare-cost" component={ChildcareCostCalculator} />
+              <Route path="/calculators/education-savings" component={EducationSavingsCalculator} />
+              <Route path="/calculators/wedding-budget" component={WeddingBudgetCalculator} />
               
               <Route component={NotFound} />
             </Switch>
