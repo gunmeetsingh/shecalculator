@@ -356,12 +356,12 @@ export default function Home() {
                     <span>March 12, 2024</span>
                   </div>
                   <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3 hover:text-primary transition-colors duration-200">
-                    <Link href="/blog/nutrition-tips-women">Nutrition Tips for Women's Health</Link>
+                    <Link href="/blog/nutrition-tips-womens-health">Nutrition Tips for Women's Health</Link>
                   </h3>
                   <p className="text-gray-600 dark:text-gray-400 mb-4">
                     Essential nutrients and dietary strategies to support women's unique nutritional needs throughout life.
                   </p>
-                  <Link href="/blog/nutrition-tips-women" className="text-primary hover:text-primary-600 font-semibold transition-colors duration-200">
+                  <Link href="/blog/nutrition-tips-womens-health" className="text-primary hover:text-primary-600 font-semibold transition-colors duration-200">
                     Read More →
                   </Link>
                 </CardContent>
@@ -379,12 +379,12 @@ export default function Home() {
                     <span>March 10, 2024</span>
                   </div>
                   <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3 hover:text-primary transition-colors duration-200">
-                    <Link href="/blog/pregnancy-planning">Pregnancy Planning: What You Need to Know</Link>
+                    <Link href="/blog/pregnancy-planning-guide">Pregnancy Planning: What You Need to Know</Link>
                   </h3>
                   <p className="text-gray-600 dark:text-gray-400 mb-4">
                     Comprehensive guide to preparing your body and mind for pregnancy, from nutrition to lifestyle changes.
                   </p>
-                  <Link href="/blog/pregnancy-planning" className="text-primary hover:text-primary-600 font-semibold transition-colors duration-200">
+                  <Link href="/blog/pregnancy-planning-guide" className="text-primary hover:text-primary-600 font-semibold transition-colors duration-200">
                     Read More →
                   </Link>
                 </CardContent>
