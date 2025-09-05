@@ -3,6 +3,8 @@ import { Calendar, Clock, User, ArrowLeft, Tag } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
+import SocialShare from "./SocialShare";
+import RelatedPosts from "./RelatedPosts";
 
 interface BlogPostProps {
   post: {
@@ -183,8 +185,15 @@ export default function BlogPost({ post }: BlogPostProps) {
             </CardContent>
           </Card>
 
+          {/* Social Sharing */}
+          <SocialShare 
+            url={`/blog/${post.slug}`}
+            title={post.title}
+            description={post.excerpt}
+          />
+
           {/* Tags */}
-          <div className="mb-8">
+          <div className="my-8">
             <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Tags</h3>
             <div className="flex flex-wrap gap-2">
               {post.tags.map((tag) => (
@@ -197,6 +206,13 @@ export default function BlogPost({ post }: BlogPostProps) {
               ))}
             </div>
           </div>
+
+          {/* Related Posts */}
+          <RelatedPosts 
+            currentPostSlug={post.slug}
+            currentPostCategory={post.category}
+            currentPostTags={post.tags}
+          />
 
           {/* Call to Action */}
           <Card className="bg-gradient-to-r from-primary-50 to-purple-50 dark:from-primary-900 dark:to-purple-900 border-0">

@@ -5,95 +5,29 @@ import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
 import { useState } from "react";
 import { Calendar, Search, Clock, User } from "lucide-react";
-
-// Mock blog posts data - in a real app, this would come from an API or CMS
-const blogPosts = [
-  {
-    id: 1,
-    title: "Understanding Your Menstrual Cycle: A Complete Guide",
-    excerpt: "Learn how to track your cycle effectively and understand what your body is telling you each month. This comprehensive guide covers cycle phases, tracking methods, and health insights.",
-    content: "Your menstrual cycle is a key indicator of your overall health...",
-    category: "Period & Cycle",
-    author: "Dr. Sarah Johnson",
-    date: "2024-03-15",
-    readTime: "8 min read",
-    image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300",
-    slug: "understanding-menstrual-cycle"
-  },
-  {
-    id: 2,
-    title: "Nutrition Tips for Women's Health Throughout Life",
-    excerpt: "Essential nutrients and dietary strategies to support women's unique nutritional needs from adolescence through menopause and beyond.",
-    content: "Women have unique nutritional requirements that change throughout life...",
-    category: "Nutrition & Diet",
-    author: "Lisa Martinez, RD",
-    date: "2024-03-12",
-    readTime: "6 min read",
-    image: "https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300",
-    slug: "nutrition-tips-women"
-  },
-  {
-    id: 3,
-    title: "Pregnancy Planning: What You Need to Know",
-    excerpt: "Comprehensive guide to preparing your body and mind for pregnancy, from nutrition and supplements to lifestyle changes and medical checkups.",
-    content: "Planning for pregnancy involves several important considerations...",
-    category: "Pregnancy & Fertility",
-    author: "Dr. Emily Chen",
-    date: "2024-03-10",
-    readTime: "10 min read",
-    image: "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300",
-    slug: "pregnancy-planning"
-  },
-  {
-    id: 4,
-    title: "BMI vs Body Fat Percentage: Which Matters More?",
-    excerpt: "Understanding the differences between BMI and body fat percentage, and why both metrics matter for women's health assessment.",
-    content: "While BMI is widely used, body fat percentage provides additional insights...",
-    category: "Health & Fitness",
-    author: "Dr. Michael Thompson",
-    date: "2024-03-08",
-    readTime: "7 min read",
-    image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300",
-    slug: "bmi-vs-body-fat-percentage"
-  },
-  {
-    id: 5,
-    title: "Financial Planning for New Mothers",
-    excerpt: "Essential financial considerations for new and expecting mothers, including maternity leave planning, childcare costs, and family budgeting.",
-    content: "Becoming a mother brings many financial considerations...",
-    category: "Finance",
-    author: "Jennifer Adams, CFP",
-    date: "2024-03-05",
-    readTime: "9 min read",
-    image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300",
-    slug: "financial-planning-new-mothers"
-  },
-  {
-    id: 6,
-    title: "Building a Sustainable Fitness Routine for Busy Women",
-    excerpt: "Practical tips for creating and maintaining a fitness routine that fits into a busy lifestyle, with workouts that can be done anywhere.",
-    content: "Finding time for fitness as a busy woman can be challenging...",
-    category: "Health & Fitness",
-    author: "Rachel Kim, PT",
-    date: "2024-03-03",
-    readTime: "5 min read",
-    image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300",
-    slug: "sustainable-fitness-routine"
-  }
-];
-
-const categories = ["All", "Health & Fitness", "Pregnancy & Fertility", "Period & Cycle", "Nutrition & Diet", "Beauty & Body", "Finance"];
+import { getAllBlogPosts, blogCategories, type BlogPost } from "@/content/blog";
 
 export default function Blog() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
+  
+  const blogPosts = getAllBlogPosts();
 
-  const filteredPosts = blogPosts.filter(post => {
-    const matchesSearch = post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         post.excerpt.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         post.category.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesCategory = selectedCategory === "All" || post.category === selectedCategory;
+  const filteredPosts = blogPosts.filter((post) => {
+    const matchesSearch =
+      post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      post.excerpt.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      post.category.toLowerCase().includes(searchTerm.toLowerCase());
     
+    // Convert category from kebab-case to Title Case for comparison
+    const postCategoryFormatted = post.category
+      .split('-')
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(' ');
+    
+    const matchesCategory =
+      selectedCategory === "All" || postCategoryFormatted === selectedCategory;
+
     return matchesSearch && matchesCategory;
   });
 
@@ -130,7 +64,7 @@ export default function Blog() {
               />
             </div>
             <div className="flex flex-wrap gap-2">
-              {categories.map(category => (
+              {blogCategories.map(category => (
                 <Button
                   key={category}
                   variant={selectedCategory === category ? "default" : "outline"}
@@ -143,23 +77,18 @@ export default function Blog() {
             </div>
           </div>
 
-          {/* Adsense Banner */}
-          <div className="bg-gray-100 dark:bg-gray-800 rounded-lg p-4 text-center mb-8">
-            <div className="bg-gray-200 dark:bg-gray-700 rounded p-4 text-xs text-gray-500">
-              Advertisement Space (728x90) - Blog Header
-            </div>
-          </div>
-
           {/* Featured Article */}
           {filteredPosts.length > 0 && (
             <Card className="mb-12 overflow-hidden hover:shadow-xl transition-shadow duration-300">
               <div className="md:flex">
                 <div className="md:w-1/2">
-                  <img 
-                    src={filteredPosts[0].image} 
-                    alt={filteredPosts[0].title}
-                    className="w-full h-64 md:h-full object-cover"
-                  />
+                  {filteredPosts[0].featuredImage && (
+                    <img 
+                      src={filteredPosts[0].featuredImage.src} 
+                      alt={filteredPosts[0].featuredImage.alt}
+                      className="w-full h-64 md:h-full object-cover"
+                    />
+                  )}
                 </div>
                 <div className="md:w-1/2 p-8">
                   <div className="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-2">
@@ -167,9 +96,9 @@ export default function Blog() {
                       Featured
                     </span>
                     <Calendar className="mr-2" size={16} />
-                    <span>{new Date(filteredPosts[0].date).toLocaleDateString()}</span>
+                    <span>{new Date(filteredPosts[0].publishedAt).toLocaleDateString()}</span>
                     <Clock className="ml-4 mr-2" size={16} />
-                    <span>{filteredPosts[0].readTime}</span>
+                    <span>{filteredPosts[0].readTime} min read</span>
                   </div>
                   <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-gray-100 mb-4 hover:text-primary transition-colors duration-200">
                     <Link href={`/blog/${filteredPosts[0].slug}`}>{filteredPosts[0].title}</Link>
@@ -180,7 +109,7 @@ export default function Blog() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center">
                       <User className="mr-2" size={16} />
-                      <span className="text-sm text-gray-600 dark:text-gray-400">{filteredPosts[0].author}</span>
+                      <span className="text-sm text-gray-600 dark:text-gray-400">{filteredPosts[0].author.name}</span>
                     </div>
                     <Link href={`/blog/${filteredPosts[0].slug}`} className="text-primary hover:text-primary-600 font-semibold transition-colors duration-200">
                       Read More →
@@ -194,19 +123,21 @@ export default function Blog() {
           {/* Articles Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredPosts.slice(1).map((post) => (
-              <Card key={post.id} className="overflow-hidden hover:shadow-xl transition-shadow duration-300 h-full">
-                <img 
-                  src={post.image} 
-                  alt={post.title}
-                  className="w-full h-48 object-cover"
-                />
+              <Card key={post.slug} className="overflow-hidden hover:shadow-xl transition-shadow duration-300 h-full">
+                {post.featuredImage && (
+                  <img 
+                    src={post.featuredImage.src} 
+                    alt={post.featuredImage.alt}
+                    className="w-full h-48 object-cover"
+                  />
+                )}
                 <CardContent className="p-6 flex flex-col h-full">
                   <div className="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-2">
-                    <span className="bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-2 py-1 rounded text-xs font-medium mr-3">
-                      {post.category}
+                    <span className="bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-2 py-1 rounded text-xs font-medium mr-3 capitalize">
+                      {post.category.replace('-', ' ')}
                     </span>
                     <Calendar className="mr-2" size={14} />
-                    <span>{new Date(post.date).toLocaleDateString()}</span>
+                    <span>{new Date(post.publishedAt).toLocaleDateString()}</span>
                   </div>
                   <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3 hover:text-primary transition-colors duration-200 flex-grow">
                     <Link href={`/blog/${post.slug}`}>{post.title}</Link>
@@ -217,7 +148,7 @@ export default function Blog() {
                   <div className="flex items-center justify-between mt-auto">
                     <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
                       <Clock className="mr-1" size={14} />
-                      <span>{post.readTime}</span>
+                      <span>{post.readTime} min read</span>
                     </div>
                     <Link href={`/blog/${post.slug}`} className="text-primary hover:text-primary-600 font-semibold transition-colors duration-200">
                       Read More →
