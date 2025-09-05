@@ -14,6 +14,7 @@ import {
   ExternalLink
 } from "lucide-react";
 import type { HealthGuide } from "@/content/health-guides";
+import "./HealthGuideDetail.css";
 
 interface HealthGuideDetailProps {
   guide: HealthGuide;
@@ -28,64 +29,59 @@ export default function HealthGuideDetail({ guide }: HealthGuideDetailProps) {
     });
   };
 
-  const formatContent = (content: string) => {
-    // Split content into sections and format
-    const sections = content.split('\n\n');
-    return sections.map((section, index) => {
-      if (section.startsWith('# ')) {
-        return <h1 key={index} className="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-6">{section.slice(2)}</h1>;
-      } else if (section.startsWith('## ')) {
-        return <h2 key={index} className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4 mt-8">{section.slice(3)}</h2>;
-      } else if (section.startsWith('### ')) {
-        return <h3 key={index} className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-3 mt-6">{section.slice(4)}</h3>;
-      } else if (section.startsWith('#### ')) {
-        return <h4 key={index} className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2 mt-4">{section.slice(5)}</h4>;
-      } else if (section.startsWith('- ')) {
-        const items = section.split('\n').filter(line => line.startsWith('- '));
-        return (
-          <ul key={index} className="list-disc pl-6 mb-4 space-y-1">
-            {items.map((item, itemIndex) => (
-              <li key={itemIndex} className="text-gray-700 dark:text-gray-300">{item.slice(2)}</li>
-            ))}
-          </ul>
-        );
-      } else if (section.includes('**') && section.includes(':**')) {
-        // Handle definition lists
-        const lines = section.split('\n');
-        return (
-          <div key={index} className="mb-4">
-            {lines.map((line, lineIndex) => {
-              if (line.includes('**') && line.includes(':**')) {
-                const [term, definition] = line.split(':**');
-                return (
-                  <div key={lineIndex} className="mb-2">
-                    <strong className="text-gray-900 dark:text-gray-100">{term.replace(/\*\*/g, '')}:</strong>
-                    <span className="text-gray-700 dark:text-gray-300 ml-1">{definition}</span>
-                  </div>
-                );
-              } else if (line.trim()) {
-                return <p key={lineIndex} className="text-gray-700 dark:text-gray-300 mb-2">{line}</p>;
-              }
-              return null;
-            })}
-          </div>
-        );
-      } else if (section.trim()) {
-        // Format bold text and other markdown-like formatting
-        const formattedSection = section
-          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-          .replace(/\*(.*?)\*/g, '<em>$1</em>');
-        
-        return (
-          <p 
-            key={index} 
-            className="text-gray-700 dark:text-gray-300 mb-4 leading-relaxed"
-            dangerouslySetInnerHTML={{ __html: formattedSection }}
-          />
-        );
-      }
-      return null;
-    }).filter(Boolean);
+  const formatMarkdownContent = (content: string) => {
+    // Enhanced markdown-to-HTML converter for health guides
+    let html = content
+      // Headers with better spacing and typography
+      .replace(/^#### (.*$)/gim, '<h4 class="text-lg font-bold text-gray-900 dark:text-gray-100 mt-6 mb-3 border-l-4 border-primary pl-4">$1</h4>')
+      .replace(/^### (.*$)/gim, '<h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mt-8 mb-4 border-l-4 border-primary pl-4">$1</h3>')
+      .replace(/^## (.*$)/gim, '<h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mt-10 mb-6 pb-2 border-b border-gray-200 dark:border-gray-700">$1</h2>')
+      .replace(/^# (.*$)/gim, '<h1 class="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-8 pb-4 border-b-2 border-primary">$1</h1>')
+      
+      // Bold and italic text
+      .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-gray-900 dark:text-gray-100">$1</strong>')
+      .replace(/\*(.*?)\*/g, '<em class="italic text-gray-700 dark:text-gray-300">$1</em>')
+      
+      // Handle definition lists (term: definition)
+      .replace(/^([^:\n]+):\s*$/gim, '<dt class="font-semibold text-gray-900 dark:text-gray-100 mt-4 mb-1">$1:</dt>')
+      
+      // Special formatting for key points and tips
+      .replace(/^\*\*(.*?):\*\*(.*$)/gim, '<div class="bg-blue-50 dark:bg-blue-900/20 border-l-4 border-blue-400 p-4 mb-4"><strong class="text-blue-900 dark:text-blue-100 font-semibold">$1:</strong><span class="text-blue-800 dark:text-blue-200">$2</span></div>')
+      
+      // Bullet lists with better styling
+      .replace(/^\- (.*$)/gim, '<li class="text-gray-700 dark:text-gray-300 mb-2 leading-relaxed">$1</li>')
+      
+      // Numbered lists
+      .replace(/^\d+\.\s(.*$)/gim, '<li class="text-gray-700 dark:text-gray-300 mb-2 leading-relaxed">$1</li>')
+      
+      // Wrap consecutive list items in ul tags
+      .replace(/(<li.*?<\/li>\s*)+/g, (match) => `<ul class="list-disc list-inside mb-6 space-y-2 pl-4">${match}</ul>`)
+      
+      // Code snippets or formulas
+      .replace(/`([^`]+)`/g, '<code class="bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 px-2 py-1 rounded text-sm font-mono">$1</code>')
+      
+      // Quotes or important notes
+      .replace(/^> (.*$)/gim, '<blockquote class="border-l-4 border-gray-300 dark:border-gray-600 pl-6 italic text-gray-600 dark:text-gray-400 my-4">$1</blockquote>')
+      
+      // Paragraphs with better spacing
+      .replace(/\n\n/g, '</p><p class="text-gray-700 dark:text-gray-300 mb-6 leading-relaxed text-base">')
+      
+      // Links to calculators (enhanced from blog version)
+      .replace(/BMI Calculator/g, '<a href="/calculators/bmi" class="text-primary hover:text-primary-600 font-medium underline decoration-2 underline-offset-2">BMI Calculator</a>')
+      .replace(/Body Fat Calculator/g, '<a href="/calculators/body-fat" class="text-primary hover:text-primary-600 font-medium underline decoration-2 underline-offset-2">Body Fat Calculator</a>')
+      .replace(/Period Tracker/g, '<a href="/calculators/period-tracker" class="text-primary hover:text-primary-600 font-medium underline decoration-2 underline-offset-2">Period Tracker</a>')
+      .replace(/Ovulation Calculator/g, '<a href="/calculators/ovulation" class="text-primary hover:text-primary-600 font-medium underline decoration-2 underline-offset-2">Ovulation Calculator</a>')
+      .replace(/Due Date Calculator/g, '<a href="/calculators/due-date" class="text-primary hover:text-primary-600 font-medium underline decoration-2 underline-offset-2">Due Date Calculator</a>')
+      .replace(/Calorie Calculator/g, '<a href="/calculators/calorie" class="text-primary hover:text-primary-600 font-medium underline decoration-2 underline-offset-2">Calorie Calculator</a>')
+      .replace(/Macro Calculator/g, '<a href="/calculators/macro" class="text-primary hover:text-primary-600 font-medium underline decoration-2 underline-offset-2">Macro Calculator</a>')
+      .replace(/Waist-to-Hip Ratio Calculator/g, '<a href="/calculators/waist-hip-ratio" class="text-primary hover:text-primary-600 font-medium underline decoration-2 underline-offset-2">Waist-to-Hip Ratio Calculator</a>');
+    
+    // Wrap in paragraph tags if not already wrapped
+    if (!html.startsWith('<')) {
+      html = `<p class="text-gray-700 dark:text-gray-300 mb-6 leading-relaxed text-base">${html}</p>`;
+    }
+    
+    return html;
   };
 
   return (
@@ -175,15 +171,18 @@ export default function HealthGuideDetail({ guide }: HealthGuideDetailProps) {
         )}
 
         {/* Content */}
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-12">
             {/* Main Content */}
             <div className="lg:col-span-3">
-              <Card>
-                <CardContent className="p-8">
-                  <div className="prose prose-lg max-w-none dark:prose-invert">
-                    {formatContent(guide.content)}
-                  </div>
+              <Card className="shadow-lg">
+                <CardContent className="p-8 lg:p-12">
+                  <article className="prose prose-lg max-w-none">
+                    <div 
+                      className="health-guide-content"
+                      dangerouslySetInnerHTML={{ __html: formatMarkdownContent(guide.content) }}
+                    />
+                  </article>
 
                   {/* Medical Disclaimer */}
                   {guide.medicalDisclaimer && (
@@ -223,7 +222,7 @@ export default function HealthGuideDetail({ guide }: HealthGuideDetailProps) {
 
             {/* Sidebar */}
             <div className="lg:col-span-1">
-              <div className="sticky top-6 space-y-6">
+              <div className="sticky top-8 space-y-6">
                 {/* Author Info */}
                 <Card>
                   <CardContent className="p-6">

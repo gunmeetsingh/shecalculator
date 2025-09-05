@@ -1,0 +1,91 @@
+/* Custom styles for health guide content formatting */
+.health-guide-content {
+  font-family: inherit;
+  line-height: 1.7;
+}
+
+.health-guide-content h1 {
+  scroll-margin-top: 100px;
+}
+
+.health-guide-content h2 {
+  scroll-margin-top: 100px;
+}
+
+.health-guide-content h3 {
+  scroll-margin-top: 100px;
+}
+
+.health-guide-content h4 {
+  scroll-margin-top: 100px;
+}
+
+.health-guide-content p {
+  margin-bottom: 1.5rem;
+  line-height: 1.75;
+}
+
+.health-guide-content ul {
+  margin-bottom: 1.5rem;
+}
+
+.health-guide-content li {
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+.health-guide-content strong {
+  font-weight: 600;
+}
+
+.health-guide-content code {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.health-guide-content blockquote {
+  margin: 1.5rem 0;
+  padding: 1rem 1.5rem;
+  border-radius: 0.5rem;
+  background-color: rgba(249, 250, 251, 0.5);
+}
+
+.dark .health-guide-content blockquote {
+  background-color: rgba(31, 41, 55, 0.5);
+}
+
+.health-guide-content a {
+  transition: all 0.2s ease;
+}
+
+.health-guide-content a:hover {
+  transform: translateY(-1px);
+}
+
+/* Table styles if needed */
+.health-guide-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+}
+
+.health-guide-content th,
+.health-guide-content td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.dark .health-guide-content th,
+.dark .health-guide-content td {
+  border-bottom-color: #374151;
+}
+
+.health-guide-content th {
+  font-weight: 600;
+  background-color: #f9fafb;
+}
+
+.dark .health-guide-content th {
+  background-color: #1f2937;
+}
