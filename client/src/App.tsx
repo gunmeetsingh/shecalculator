@@ -44,6 +44,7 @@ import MaternityLeavePayCalculator from "@/pages/calculators/MaternityLeavePayCa
 import ChildcareCostCalculator from "@/pages/calculators/ChildcareCostCalculator";
 import EducationSavingsCalculator from "@/pages/calculators/EducationSavingsCalculator";
 import WeddingBudgetCalculator from "@/pages/calculators/WeddingBudgetCalculator";
+import BlogPostPage from "@/pages/blog/BlogPostPage";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -64,6 +65,7 @@ function App() {
               <Route path="/" component={Home} />
               <Route path="/calculators" component={AllCalculators} />
               <Route path="/blog" component={Blog} />
+              <Route path="/blog/:slug" component={BlogPostPage} />
               <Route path="/about" component={About} />
               <Route path="/contact" component={Contact} />
               <Route path="/privacy" component={Privacy} />

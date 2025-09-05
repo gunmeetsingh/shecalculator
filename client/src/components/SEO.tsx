@@ -3,9 +3,11 @@ interface SEOProps {
   description: string;
   keywords?: string;
   image?: string;
+  canonical?: string;
+  structuredData?: any;
 }
 
-export default function SEO({ title, description, keywords, image }: SEOProps) {
+export default function SEO({ title, description, keywords, image, canonical, structuredData }: SEOProps) {
   const fullTitle = title.includes("SheCalculator") ? title : `${title} | SheCalculator`;
   
   return (
@@ -25,6 +27,17 @@ export default function SEO({ title, description, keywords, image }: SEOProps) {
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />
       {image && <meta name="twitter:image" content={image} />}
+      
+      {/* Canonical URL */}
+      {canonical && <link rel="canonical" href={`https://shecalculator.com${canonical}`} />}
+      
+      {/* Structured Data */}
+      {structuredData && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+      )}
     </>
   );
 }
