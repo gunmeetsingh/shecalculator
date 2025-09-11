@@ -63,7 +63,7 @@ export const calculateBMI = (weight: number, height: number, weightUnit: string,
   };
 };
 
-export const calculateBMR = (weight: number, height: number, age: number, gender: string, weightUnit: string, heightUnit: string) => {
+export const calculateBMR = (weight: number, height: number, age: number, weightUnit: string, heightUnit: string) => {
   let weightKg = weight;
   let heightCm = height;
 
@@ -75,13 +75,8 @@ export const calculateBMR = (weight: number, height: number, age: number, gender
     heightCm = height * 30.48;
   }
 
-  // Mifflin-St Jeor Equation
-  let bmr: number;
-  if (gender === 'female') {
-    bmr = 10 * weightKg + 6.25 * heightCm - 5 * age - 161;
-  } else {
-    bmr = 10 * weightKg + 6.25 * heightCm - 5 * age + 5;
-  }
+  // Mifflin-St Jeor Equation for Women
+  const bmr = 10 * weightKg + 6.25 * heightCm - 5 * age - 161;
 
   const tdeeValues = {
     sedentary: bmr * 1.2,
@@ -109,7 +104,7 @@ export const calculateBMR = (weight: number, height: number, age: number, gender
   };
 };
 
-export const calculateBodyFat = (gender: string, waist: number, neck: number, hip: number, height: number, heightUnit: string) => {
+export const calculateBodyFat = (waist: number, neck: number, hip: number, height: number, heightUnit: string) => {
   let heightCm = height;
   if (heightUnit === 'ft') {
     heightCm = height * 30.48;
@@ -117,39 +112,24 @@ export const calculateBodyFat = (gender: string, waist: number, neck: number, hi
     heightCm = height * 2.54;
   }
 
-  let bodyFatPercentage: number;
-
-  if (gender === 'female') {
-    // US Navy Method for women
-    bodyFatPercentage = 495 / (1.29579 - 0.35004 * Math.log10(waist + hip - neck) + 0.22100 * Math.log10(heightCm)) - 450;
-  } else {
-    // US Navy Method for men
-    bodyFatPercentage = 495 / (1.0324 - 0.19077 * Math.log10(waist - neck) + 0.15456 * Math.log10(heightCm)) - 450;
-  }
+  // US Navy Method for women
+  const bodyFatPercentage = 495 / (1.29579 - 0.35004 * Math.log10(waist + hip - neck) + 0.22100 * Math.log10(heightCm)) - 450;
 
   let category = '';
-  if (gender === 'female') {
-    if (bodyFatPercentage < 14) category = 'Essential Fat';
-    else if (bodyFatPercentage < 21) category = 'Athletic';
-    else if (bodyFatPercentage < 25) category = 'Fitness';
-    else if (bodyFatPercentage < 32) category = 'Average';
-    else category = 'Obese';
-  } else {
-    if (bodyFatPercentage < 6) category = 'Essential Fat';
-    else if (bodyFatPercentage < 14) category = 'Athletic';
-    else if (bodyFatPercentage < 18) category = 'Fitness';
-    else if (bodyFatPercentage < 25) category = 'Average';
-    else category = 'Obese';
-  }
+  if (bodyFatPercentage < 14) category = 'Essential Fat';
+  else if (bodyFatPercentage < 21) category = 'Athletic';
+  else if (bodyFatPercentage < 25) category = 'Fitness';
+  else if (bodyFatPercentage < 32) category = 'Average';
+  else category = 'Obese';
 
   return {
     bodyFatPercentage: parseFloat(bodyFatPercentage.toFixed(1)),
     category,
     recommendations: [
       'Body fat percentage varies by individual and activity level',
-      'Women naturally have higher body fat than men',
-      'Focus on overall health rather than just the number',
-      'Combine cardio and strength training for optimal body composition'
+      'Focus on overall health and how you feel rather than just the number',
+      'Combine cardio and strength training for optimal body composition',
+      'Remember that healthy body fat ranges are different for women'
     ]
   };
 };

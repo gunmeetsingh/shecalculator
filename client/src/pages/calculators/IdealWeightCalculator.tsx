@@ -25,16 +25,6 @@ const fields: FormField[] = [
     required: true
   },
   {
-    name: "gender",
-    label: "Gender",
-    type: "select",
-    options: [
-      { value: "female", label: "Female" },
-      { value: "male", label: "Male" },
-    ],
-    required: true
-  },
-  {
     name: "age",
     label: "Age",
     type: "number",
@@ -57,19 +47,14 @@ const fields: FormField[] = [
   }
 ];
 
-const calculateIdealWeight = (height: number, heightUnit: string, gender: string, age: number, bodyFrame: string) => {
+const calculateIdealWeight = (height: number, heightUnit: string, age: number, bodyFrame: string) => {
   let heightCm = height;
   if (heightUnit === 'ft') {
     heightCm = height * 30.48;
   }
 
-  // Hamwi method
-  let idealWeight: number;
-  if (gender === 'female') {
-    idealWeight = 45.5 + 2.3 * ((heightCm / 2.54) - 60);
-  } else {
-    idealWeight = 48 + 2.7 * ((heightCm / 2.54) - 60);
-  }
+  // Hamwi method for women
+  let idealWeight = 45.5 + 2.3 * ((heightCm / 2.54) - 60);
 
   // Adjust for body frame
   const frameAdjustments = {
@@ -85,14 +70,9 @@ const calculateIdealWeight = (height: number, heightUnit: string, gender: string
   const minWeight = 18.5 * heightM * heightM;
   const maxWeight = 24.9 * heightM * heightM;
 
-  // Multiple formulas for comparison
-  const robinsonWeight = gender === 'female' 
-    ? 49 + 1.7 * ((heightCm / 2.54) - 60)
-    : 52 + 1.9 * ((heightCm / 2.54) - 60);
-
-  const millerWeight = gender === 'female'
-    ? 53.1 + 1.36 * ((heightCm / 2.54) - 60)
-    : 56.2 + 1.41 * ((heightCm / 2.54) - 60);
+  // Multiple formulas for comparison (all for women)
+  const robinsonWeight = 49 + 1.7 * ((heightCm / 2.54) - 60);
+  const millerWeight = 53.1 + 1.36 * ((heightCm / 2.54) - 60);
 
   return {
     hamwiWeight: Math.round(idealWeight),
@@ -122,7 +102,6 @@ export default function IdealWeightCalculator() {
       const idealWeightResult = calculateIdealWeight(
         values.height,
         values.heightUnit,
-        values.gender,
         values.age,
         values.bodyFrame
       );
@@ -139,7 +118,7 @@ export default function IdealWeightCalculator() {
     <>
       <SEO
         title="Ideal Weight Calculator - Find Your Healthy Weight Range"
-        description="Calculate your ideal weight using multiple scientifically-validated formulas. Find your healthy weight range based on height, age, gender, and body frame."
+        description="Calculate your ideal weight using multiple scientifically-validated formulas for women. Find your healthy weight range based on height, age, and body frame."
         keywords="ideal weight calculator, healthy weight range, target weight, Hamwi formula, Robinson formula, Miller formula"
       />
 
@@ -147,10 +126,10 @@ export default function IdealWeightCalculator() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-6">
-              Ideal Weight Calculator
+              Ideal Weight Calculator for Women
             </h1>
             <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-              Calculate your ideal weight using multiple scientific formulas. Find your healthy weight range based on your height, gender, age, and body frame.
+              Calculate your ideal weight using multiple scientific formulas designed for women. Find your healthy weight range based on your height, age, and body frame.
             </p>
           </div>
 
@@ -176,7 +155,7 @@ export default function IdealWeightCalculator() {
                     <div className="text-center bg-white dark:bg-gray-800 rounded-lg p-4">
                       <h4 className="font-semibold text-gray-900 dark:text-gray-100 mb-2">Robinson Formula</h4>
                       <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">{result.robinsonWeight} kg</p>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">Based on height & gender</p>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">Based on height for women</p>
                     </div>
                     
                     <div className="text-center bg-white dark:bg-gray-800 rounded-lg p-4">

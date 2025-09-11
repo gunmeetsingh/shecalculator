@@ -8,16 +8,6 @@ import { FormField } from "@/types/calculator";
 
 const fields: FormField[] = [
   {
-    name: "gender",
-    label: "Gender",
-    type: "select",
-    options: [
-      { value: "female", label: "Female" },
-      { value: "male", label: "Male" },
-    ],
-    required: true
-  },
-  {
     name: "height",
     label: "Height",
     type: "number",
@@ -58,12 +48,13 @@ const fields: FormField[] = [
   },
   {
     name: "hip",
-    label: "Hip Circumference (Women Only)",
+    label: "Hip Circumference",
     type: "number",
     placeholder: "Measure at widest point",
     min: 1,
     step: 0.1,
-    description: "For women: measure at the widest point of hips"
+    required: true,
+    description: "Measure at the widest point of your hips"
   }
 ];
 
@@ -76,10 +67,9 @@ export default function BodyFatCalculator() {
     
     try {
       const bodyFatResult = calculateBodyFat(
-        values.gender,
         values.waist,
         values.neck,
-        values.hip || 0,
+        values.hip,
         values.height,
         values.heightUnit
       );
@@ -102,7 +92,7 @@ export default function BodyFatCalculator() {
     <>
       <SEO
         title="Body Fat Calculator - Estimate Your Body Fat Percentage"
-        description="Calculate your body fat percentage using the US Navy method. Get accurate body composition estimates with measurements for men and women."
+        description="Calculate your body fat percentage using the US Navy method for women. Get accurate body composition estimates with specialized measurements."
         keywords="body fat calculator, body composition calculator, body fat percentage, US Navy method, lean body mass"
       />
 
@@ -110,10 +100,10 @@ export default function BodyFatCalculator() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-6">
-              Body Fat Calculator
+              Body Fat Calculator for Women
             </h1>
             <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-              Estimate your body fat percentage using the US Navy circumference method. This calculator provides insights into your body composition.
+              Estimate your body fat percentage using the US Navy circumference method specifically designed for women's body composition.
             </p>
           </div>
 

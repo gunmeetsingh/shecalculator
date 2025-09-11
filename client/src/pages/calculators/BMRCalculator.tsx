@@ -52,16 +52,6 @@ const fields: FormField[] = [
     min: 1,
     max: 120,
     required: true
-  },
-  {
-    name: "gender",
-    label: "Gender",
-    type: "select",
-    options: [
-      { value: "female", label: "Female" },
-      { value: "male", label: "Male" },
-    ],
-    required: true
   }
 ];
 
@@ -77,7 +67,6 @@ export default function BMRCalculator() {
         values.weight,
         values.height,
         values.age,
-        values.gender,
         values.weightUnit,
         values.heightUnit
       );
