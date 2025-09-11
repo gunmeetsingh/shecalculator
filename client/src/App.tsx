@@ -1,5 +1,6 @@
-import { Route, Switch } from "wouter";
+import { Route, Switch, useLocation } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { useEffect } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Header from "@/components/Header";
@@ -60,11 +61,23 @@ const queryClient = new QueryClient({
   },
 });
 
+// ScrollToTop component to handle route change scrolling
+function ScrollToTop() {
+  const [location] = useLocation();
+  
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location]);
+  
+  return null;
+}
+
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider defaultTheme="light" storageKey="shecalculator-theme">
         <div className="min-h-screen bg-background font-sans antialiased">
+          <ScrollToTop />
           <Header />
           <main>
             <Switch>
