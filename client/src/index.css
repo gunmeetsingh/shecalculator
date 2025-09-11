@@ -81,6 +81,9 @@
   * {
     @apply border-border;
   }
+  html {
+    scroll-padding-top: 4rem; /* Account for fixed header height (h-16 = 64px) */
+  }
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
