@@ -487,24 +487,32 @@ export const calculateMaternityLeavePay = (
     }
     
     if (isEligible) {
-      // Calculate benefits based on available programs
-      let disabilityBenefit = 0;
-      let familyLeaveBenefit = 0;
+      // Calculate benefits based on available programs with proper week caps
+      let totalStateBenefits = 0;
+      let coveredWeeks = 0;
       
       if (programs.disability) {
         const maxDisabilityWeeks = Math.min(leaveWeeks, programs.disability.maxWeeks);
-        disabilityBenefit = Math.min(weeklySalary * programs.disability.rate, programs.disability.maxWeekly) * maxDisabilityWeeks;
+        const weeklyDisabilityBenefit = Math.min(weeklySalary * programs.disability.rate, programs.disability.maxWeekly);
+        totalStateBenefits += weeklyDisabilityBenefit * maxDisabilityWeeks;
+        coveredWeeks = Math.max(coveredWeeks, maxDisabilityWeeks);
         programDetails.push(`Disability Insurance: ${Math.round(programs.disability.rate * 100)}% of wages, up to ${maxDisabilityWeeks} weeks`);
       }
       
       if (programs.familyLeave) {
         const maxFamilyWeeks = Math.min(leaveWeeks, programs.familyLeave.maxWeeks);
-        familyLeaveBenefit = Math.min(weeklySalary * programs.familyLeave.rate, programs.familyLeave.maxWeekly) * maxFamilyWeeks;
-        programDetails.push(`Paid Family Leave: ${Math.round(programs.familyLeave.rate * 100)}% of wages, up to ${maxFamilyWeeks} weeks`);
+        const weeklyFamilyBenefit = Math.min(weeklySalary * programs.familyLeave.rate, programs.familyLeave.maxWeekly);
+        // For states with both programs, family leave typically follows disability
+        const familyStartWeek = programs.disability ? Math.min(leaveWeeks, programs.disability.maxWeeks) : 0;
+        const actualFamilyWeeks = Math.min(maxFamilyWeeks, Math.max(0, leaveWeeks - familyStartWeek));
+        totalStateBenefits += weeklyFamilyBenefit * actualFamilyWeeks;
+        coveredWeeks = Math.max(coveredWeeks, familyStartWeek + actualFamilyWeeks);
+        programDetails.push(`Paid Family Leave: ${Math.round(programs.familyLeave.rate * 100)}% of wages, up to ${actualFamilyWeeks} weeks`);
       }
       
-      // Primary benefit calculation (use higher of the two programs)
-      stateWeeklyBenefit = Math.min(weeklySalary * stateProgram.benefitRate, stateProgram.maxWeeklyBenefit);
+      // Calculate effective weekly state benefit (for display purposes)
+      const effectiveStateWeeks = Math.min(leaveWeeks, coveredWeeks || stateProgram.maxWeeks);
+      stateWeeklyBenefit = effectiveStateWeeks > 0 ? totalStateBenefits / effectiveStateWeeks : 0;
       stateBenefitRate = stateProgram.benefitRate;
       maxWeeklyBenefit = stateProgram.maxWeeklyBenefit;
     }
@@ -514,19 +522,37 @@ export const calculateMaternityLeavePay = (
     eligibilityIssues.push("No state paid family leave program available");
   }
   
-  // Employer benefits
+  // Calculate employer benefits for all leave weeks
   const employerWeeklyBenefit = hasEmployerBenefits 
     ? (weeklySalary * employerPayPercentage / 100)
     : 0;
+  const totalEmployerBenefits = employerWeeklyBenefit * leaveWeeks;
   
-  // Total weekly benefit
-  const totalWeeklyBenefit = stateWeeklyBenefit + employerWeeklyBenefit;
+  // Calculate total benefits using corrected state benefits
+  let totalStateBenefits = 0;
+  if (stateProgram && isEligible) {
+    // Recalculate total state benefits with proper caps
+    if (stateProgram.programs.disability) {
+      const disabilityWeeks = Math.min(leaveWeeks, stateProgram.programs.disability.maxWeeks);
+      const weeklyDisabilityBenefit = Math.min(weeklySalary * stateProgram.programs.disability.rate, stateProgram.programs.disability.maxWeekly);
+      totalStateBenefits += weeklyDisabilityBenefit * disabilityWeeks;
+    }
+    
+    if (stateProgram.programs.familyLeave) {
+      const familyStartWeek = stateProgram.programs.disability ? Math.min(leaveWeeks, stateProgram.programs.disability.maxWeeks) : 0;
+      const familyWeeks = Math.min(stateProgram.programs.familyLeave.maxWeeks, Math.max(0, leaveWeeks - familyStartWeek));
+      const weeklyFamilyBenefit = Math.min(weeklySalary * stateProgram.programs.familyLeave.rate, stateProgram.programs.familyLeave.maxWeekly);
+      totalStateBenefits += weeklyFamilyBenefit * familyWeeks;
+    }
+  }
   
-  // Calculate totals
-  const totalLeavePay = totalWeeklyBenefit * leaveWeeks;
+  const totalLeavePay = totalStateBenefits + totalEmployerBenefits;
   const totalRegularPay = weeklySalary * leaveWeeks;
   const incomeGap = totalRegularPay - totalLeavePay;
   const replacementRate = totalLeavePay / totalRegularPay * 100;
+  
+  // Update weekly benefit for display (average across leave weeks)
+  const totalWeeklyBenefit = leaveWeeks > 0 ? totalLeavePay / leaveWeeks : 0;
   
   // Generate recommendations based on state and situation
   const recommendations = [
@@ -544,6 +570,114 @@ export const calculateMaternityLeavePay = (
       : 'Consider the tax implications of maternity benefits in your planning'
   ];
   
+  // Phase 3: Advanced Financial Planning Features
+  // Tax impact calculations (benefits are generally taxable)
+  const stateTaxRate = 0.05; // Average state tax rate
+  const federalTaxRate = 0.12; // Typical tax bracket for middle income
+  const totalTaxRate = stateTaxRate + federalTaxRate;
+  
+  const taxOnBenefits = totalLeavePay * totalTaxRate;
+  const afterTaxBenefits = totalLeavePay - taxOnBenefits;
+  const afterTaxIncomeGap = totalRegularPay - afterTaxBenefits;
+  
+  // Savings recommendations with timeline
+  const monthsBeforeLeave = 6; // Recommended savings period
+  const monthlySavingsNeeded = afterTaxIncomeGap > 0 ? afterTaxIncomeGap / monthsBeforeLeave : 0;
+  
+  // Emergency fund recommendation (3-6 months expenses)
+  const monthlyExpenses = weeklySalary * 4 * 0.7; // Assume 70% of income for expenses
+  const emergencyFundNeeded = monthlyExpenses * 3;
+  
+  // Return to work planning
+  const childcareWeeklyCost = 350; // Average weekly childcare cost
+  const postLeaveMonthlyImpact = childcareWeeklyCost * 4.33; // Weeks to month conversion
+  
+  // Phase 3: Multi-scenario comparison data with corrected calculations
+  const scenarios = [6, 8, 12, 16].map(weeks => {
+    // Calculate scenario benefits with proper state program caps
+    let scenarioStateBenefits = 0;
+    if (stateProgram && isEligible) {
+      if (stateProgram.programs.disability) {
+        const disabilityWeeks = Math.min(weeks, stateProgram.programs.disability.maxWeeks);
+        const weeklyDisabilityBenefit = Math.min(weeklySalary * stateProgram.programs.disability.rate, stateProgram.programs.disability.maxWeekly);
+        scenarioStateBenefits += weeklyDisabilityBenefit * disabilityWeeks;
+      }
+      
+      if (stateProgram.programs.familyLeave) {
+        const familyStartWeek = stateProgram.programs.disability ? Math.min(weeks, stateProgram.programs.disability.maxWeeks) : 0;
+        const familyWeeks = Math.min(stateProgram.programs.familyLeave.maxWeeks, Math.max(0, weeks - familyStartWeek));
+        const weeklyFamilyBenefit = Math.min(weeklySalary * stateProgram.programs.familyLeave.rate, stateProgram.programs.familyLeave.maxWeekly);
+        scenarioStateBenefits += weeklyFamilyBenefit * familyWeeks;
+      }
+    }
+    
+    const scenarioEmployerBenefits = employerWeeklyBenefit * weeks;
+    const scenarioTotalBenefits = scenarioStateBenefits + scenarioEmployerBenefits;
+    const scenarioRegularPay = weeklySalary * weeks;
+    const scenarioGap = scenarioRegularPay - scenarioTotalBenefits;
+    const scenarioTax = scenarioTotalBenefits * totalTaxRate;
+    const scenarioAfterTaxGap = scenarioRegularPay - (scenarioTotalBenefits - scenarioTax);
+    
+    return {
+      weeks,
+      totalBenefits: Math.round(scenarioTotalBenefits),
+      totalRegularPay: Math.round(scenarioRegularPay),
+      incomeGap: Math.round(scenarioGap),
+      afterTaxGap: Math.round(scenarioAfterTaxGap),
+      replacementRate: Math.round((scenarioTotalBenefits / scenarioRegularPay) * 100),
+      monthlySavingsRequired: Math.round(scenarioAfterTaxGap > 0 ? scenarioAfterTaxGap / 6 : 0)
+    };
+  });
+  
+  // Financial planning phases
+  const planningPhases = {
+    preLeave: {
+      timeline: "6 months before leave",
+      tasks: [
+        "Start saving for income gap",
+        "Review and optimize health insurance options",
+        "Research state benefit application process",
+        "Create leave budget and expense plan",
+        "Build emergency fund if not already established"
+      ],
+      financialGoals: {
+        savingsTarget: Math.round(monthlySavingsNeeded),
+        emergencyFund: Math.round(emergencyFundNeeded),
+        totalPreparation: Math.round(monthlySavingsNeeded + emergencyFundNeeded)
+      }
+    },
+    duringLeave: {
+      timeline: "During maternity leave",
+      tasks: [
+        "Apply for state benefits on time",
+        "Coordinate employer and state benefits",
+        "Monitor benefit payments and resolve issues",
+        "Track expenses and stick to leave budget",
+        "Prepare for return-to-work transition"
+      ],
+      financialGoals: {
+        weeklyBudget: Math.round(totalWeeklyBenefit),
+        monthlyBudget: Math.round(totalWeeklyBenefit * 4.33),
+        totalLeaveIncome: Math.round(totalLeavePay)
+      }
+    },
+    postLeave: {
+      timeline: "Returning to work",
+      tasks: [
+        "Research childcare options and costs",
+        "Adjust budget for new family expenses",
+        "Review and update financial goals",
+        "Consider flexible work arrangements",
+        "Plan for future family financial needs"
+      ],
+      financialGoals: {
+        childcareBudget: Math.round(postLeaveMonthlyImpact),
+        adjustedMonthlyBudget: Math.round((weeklySalary * 4.33) - postLeaveMonthlyImpact),
+        netIncomeChange: Math.round((weeklySalary * 4.33) - postLeaveMonthlyImpact - (weeklySalary * 4.33))
+      }
+    }
+  };
+
   return {
     weeklySalary: Math.round(weeklySalary),
     stateWeeklyBenefit: Math.round(stateWeeklyBenefit),
@@ -560,6 +694,26 @@ export const calculateMaternityLeavePay = (
     stateName: stateProgram?.name || "Other State",
     waitingPeriod: stateProgram?.waitingPeriod || 0,
     maxStateBenefitWeeks: stateProgram?.maxWeeks || 0,
-    recommendations
+    recommendations,
+    // Phase 3: Advanced Financial Planning Data
+    taxImpact: {
+      estimatedTaxes: Math.round(taxOnBenefits),
+      afterTaxBenefits: Math.round(afterTaxBenefits),
+      afterTaxGap: Math.round(afterTaxIncomeGap),
+      taxRate: Math.round(totalTaxRate * 100)
+    },
+    savingsPlanning: {
+      monthsToSave: monthsBeforeLeave,
+      monthlySavingsNeeded: Math.round(monthlySavingsNeeded),
+      emergencyFundNeeded: Math.round(emergencyFundNeeded),
+      totalSavingsGoal: Math.round(monthlySavingsNeeded * monthsBeforeLeave + emergencyFundNeeded)
+    },
+    scenarios,
+    planningPhases,
+    returnToWork: {
+      estimatedChildcareCost: Math.round(postLeaveMonthlyImpact),
+      netIncomeAfterChildcare: Math.round((weeklySalary * 4.33) - postLeaveMonthlyImpact),
+      budgetAdjustmentNeeded: Math.round(postLeaveMonthlyImpact)
+    }
   };
 };
