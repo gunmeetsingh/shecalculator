@@ -35,6 +35,11 @@ const fields: FormField[] = [
       { value: "new york", label: "New York" },
       { value: "new jersey", label: "New Jersey" },
       { value: "rhode island", label: "Rhode Island" },
+      { value: "massachusetts", label: "Massachusetts" },
+      { value: "connecticut", label: "Connecticut" },
+      { value: "maryland", label: "Maryland" },
+      { value: "oregon", label: "Oregon" },
+      { value: "washington", label: "Washington" },
       { value: "other", label: "Other State" },
     ],
     required: true,
@@ -114,8 +119,57 @@ export default function MaternityLeavePayCalculator() {
 
           {result && (
             <div className="mt-8 space-y-6">
+              {/* Eligibility Status */}
+              {result.eligibilityIssues && result.eligibilityIssues.length > 0 && (
+                <Card className="border-yellow-200 dark:border-yellow-700">
+                  <CardContent className="p-6">
+                    <h4 className="text-xl font-bold text-yellow-800 dark:text-yellow-200 mb-4 flex items-center">
+                      <span className="mr-2">⚠️</span> Eligibility Requirements
+                    </h4>
+                    <div className="bg-yellow-50 dark:bg-yellow-900 rounded-lg p-4">
+                      <ul className="space-y-2">
+                        {result.eligibilityIssues.map((issue: string, index: number) => (
+                          <li key={index} className="text-yellow-700 dark:text-yellow-300 flex items-start">
+                            <span className="mr-2">•</span>
+                            <span>{issue}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
+
+              {/* State Program Details */}
+              {result.programDetails && result.programDetails.length > 0 && (
+                <Card>
+                  <CardContent className="p-6">
+                    <h4 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-4">
+                      {result.stateName} Programs Available
+                    </h4>
+                    <div className="bg-blue-50 dark:bg-blue-900 rounded-lg p-4">
+                      <ul className="space-y-2">
+                        {result.programDetails.map((detail: string, index: number) => (
+                          <li key={index} className="text-blue-700 dark:text-blue-300 flex items-start">
+                            <span className="mr-2">•</span>
+                            <span>{detail}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      {result.waitingPeriod > 0 && (
+                        <div className="mt-3 pt-3 border-t border-blue-200 dark:border-blue-700">
+                          <p className="text-sm text-blue-600 dark:text-blue-400">
+                            <strong>Waiting Period:</strong> {result.waitingPeriod} days after filing claim
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
+
               {/* Main Benefits Summary */}
-              <Card className="bg-gradient-to-r from-emerald-50 to-green-100 dark:from-emerald-900 dark:to-green-800 border-0">
+              <Card className={`bg-gradient-to-r ${result.isEligible ? 'from-emerald-50 to-green-100 dark:from-emerald-900 dark:to-green-800' : 'from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-700'} border-0`}>
                 <CardContent className="p-8">
                   <h3 className="text-2xl font-bold text-gray-900 dark:text-gray-100 text-center mb-6">
                     Your Maternity Leave Benefits Summary
@@ -124,16 +178,28 @@ export default function MaternityLeavePayCalculator() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="bg-white dark:bg-gray-800 rounded-lg p-6 text-center">
                       <h4 className="font-semibold text-gray-900 dark:text-gray-100 mb-2">Total Leave Pay</h4>
-                      <p className="text-3xl font-bold text-emerald-600 dark:text-emerald-400">${result.totalLeavePay.toLocaleString()}</p>
+                      <p className={`text-3xl font-bold ${result.isEligible ? 'text-emerald-600 dark:text-emerald-400' : 'text-gray-600 dark:text-gray-400'}`}>
+                        ${result.totalLeavePay.toLocaleString()}
+                      </p>
                       <p className="text-sm text-gray-600 dark:text-gray-400">For {result.weeklySalary && (result.totalLeavePay / result.weeklySalary).toFixed(0)} weeks</p>
                     </div>
                     
                     <div className="bg-white dark:bg-gray-800 rounded-lg p-6 text-center">
                       <h4 className="font-semibold text-gray-900 dark:text-gray-100 mb-2">Income Replacement</h4>
-                      <p className="text-3xl font-bold text-blue-600 dark:text-blue-400">{result.replacementRate}%</p>
+                      <p className={`text-3xl font-bold ${result.isEligible ? 'text-blue-600 dark:text-blue-400' : 'text-gray-600 dark:text-gray-400'}`}>
+                        {result.replacementRate}%
+                      </p>
                       <p className="text-sm text-gray-600 dark:text-gray-400">of your regular salary</p>
                     </div>
                   </div>
+                  
+                  {!result.isEligible && (
+                    <div className="mt-4 text-center">
+                      <p className="text-sm text-gray-600 dark:text-gray-400">
+                        Benefits shown assume eligibility requirements are met
+                      </p>
+                    </div>
+                  )}
                 </CardContent>
               </Card>
 
@@ -207,24 +273,30 @@ export default function MaternityLeavePayCalculator() {
                   <div>
                     <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">State Programs</h3>
                     <p className="text-gray-600 dark:text-gray-400 mb-4">
-                      Several states offer paid family leave programs that provide income during maternity leave:
+                      Nine states plus D.C. currently offer paid family leave programs with varying benefit structures:
                     </p>
-                    <ul className="text-gray-600 dark:text-gray-400 space-y-2">
-                      <li><strong>California:</strong> State Disability Insurance (SDI) + Paid Family Leave (PFL)</li>
-                      <li><strong>New York:</strong> Paid Family Leave provides up to 67% of wages</li>
-                      <li><strong>New Jersey:</strong> Family Leave Insurance covers up to 85% of wages</li>
-                      <li><strong>Rhode Island:</strong> Temporary Caregiver Insurance provides benefits</li>
+                    <ul className="text-gray-600 dark:text-gray-400 space-y-2 text-sm">
+                      <li><strong>California:</strong> SDI + PFL up to 60% of wages</li>
+                      <li><strong>New York:</strong> PFL up to 67% of wages, 12 weeks</li>
+                      <li><strong>New Jersey:</strong> FLI up to 85% of wages, 12 weeks</li>
+                      <li><strong>Rhode Island:</strong> TDI + TCI up to 60% of wages</li>
+                      <li><strong>Massachusetts:</strong> PFML up to 50% of wages</li>
+                      <li><strong>Connecticut:</strong> CTPFML up to 95% of wages</li>
+                      <li><strong>Maryland:</strong> PFML up to 90% of wages</li>
+                      <li><strong>Oregon:</strong> PFML up to 100% of wages</li>
+                      <li><strong>Washington:</strong> PFML up to 90% of wages</li>
                     </ul>
                   </div>
                   
                   <div>
                     <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Planning Tips</h3>
                     <ul className="text-gray-600 dark:text-gray-400 space-y-2">
-                      <li>• Research your state's specific requirements and benefit amounts</li>
-                      <li>• Check with your employer about additional maternity benefits</li>
-                      <li>• Apply for state benefits 2-4 weeks before your leave starts</li>
-                      <li>• Consider the tax implications of different benefit types</li>
-                      <li>• Plan for any income gap with emergency savings</li>
+                      <li>• Verify eligibility requirements including minimum earnings and work history</li>
+                      <li>• Check if your employer coordinates with state benefits</li>
+                      <li>• Apply early - some states require 30+ days advance notice</li>
+                      <li>• Understand waiting periods and when benefits begin</li>
+                      <li>• Plan for both disability and family leave phases</li>
+                      <li>• Keep detailed records of wages and employment</li>
                     </ul>
                   </div>
                 </div>
@@ -232,9 +304,9 @@ export default function MaternityLeavePayCalculator() {
                 <div className="mt-8">
                   <div className="bg-blue-50 dark:bg-blue-900 border border-blue-200 dark:border-blue-700 rounded-lg p-4">
                     <p className="text-sm text-blue-800 dark:text-blue-200">
-                      <strong>Note:</strong> This calculator provides estimates based on general state program rules. 
-                      Actual benefits may vary based on your specific employment situation, contribution history, and state regulations. 
-                      Always verify with your state's department of labor and your employer's HR department.
+                      <strong>Note:</strong> This calculator provides estimates based on 2024 state program rules and includes eligibility verification. 
+                      Actual benefits depend on your specific employment situation, wage history, and contribution to state programs. 
+                      Always verify details with your state's department of labor and employer HR department before making financial decisions.
                     </p>
                   </div>
                 </div>

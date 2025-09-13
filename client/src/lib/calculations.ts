@@ -288,6 +288,173 @@ export const calculateWaterIntake = (weight: number, activityLevel: string, clim
   };
 };
 
+// State Benefits Database - Phase 2 Implementation
+interface StateBenefitProgram {
+  name: string;
+  benefitRate: number;
+  maxWeeklyBenefit: number;
+  maxWeeks: number;
+  waitingPeriod: number;
+  eligibilityRequirements: {
+    minimumEarnings: number;
+    minimumWorkWeeks: number;
+    contributionRequired: boolean;
+  };
+  programs: {
+    disability?: {
+      rate: number;
+      maxWeekly: number;
+      maxWeeks: number;
+    };
+    familyLeave?: {
+      rate: number;
+      maxWeekly: number;
+      maxWeeks: number;
+    };
+  };
+}
+
+const STATE_BENEFITS: Record<string, StateBenefitProgram> = {
+  california: {
+    name: "California",
+    benefitRate: 0.60,
+    maxWeeklyBenefit: 1540,
+    maxWeeks: 52,
+    waitingPeriod: 7,
+    eligibilityRequirements: {
+      minimumEarnings: 300,
+      minimumWorkWeeks: 5,
+      contributionRequired: true
+    },
+    programs: {
+      disability: { rate: 0.60, maxWeekly: 1540, maxWeeks: 52 },
+      familyLeave: { rate: 0.60, maxWeekly: 1540, maxWeeks: 8 }
+    }
+  },
+  "new york": {
+    name: "New York",
+    benefitRate: 0.67,
+    maxWeeklyBenefit: 1131,
+    maxWeeks: 12,
+    waitingPeriod: 0,
+    eligibilityRequirements: {
+      minimumEarnings: 2600,
+      minimumWorkWeeks: 26,
+      contributionRequired: true
+    },
+    programs: {
+      familyLeave: { rate: 0.67, maxWeekly: 1131, maxWeeks: 12 }
+    }
+  },
+  "new jersey": {
+    name: "New Jersey",
+    benefitRate: 0.85,
+    maxWeeklyBenefit: 1013,
+    maxWeeks: 12,
+    waitingPeriod: 0,
+    eligibilityRequirements: {
+      minimumEarnings: 220,
+      minimumWorkWeeks: 20,
+      contributionRequired: true
+    },
+    programs: {
+      disability: { rate: 0.66, maxWeekly: 903, maxWeeks: 26 },
+      familyLeave: { rate: 0.85, maxWeekly: 1013, maxWeeks: 12 }
+    }
+  },
+  "rhode island": {
+    name: "Rhode Island",
+    benefitRate: 0.60,
+    maxWeeklyBenefit: 978,
+    maxWeeks: 30,
+    waitingPeriod: 7,
+    eligibilityRequirements: {
+      minimumEarnings: 11520,
+      minimumWorkWeeks: 20,
+      contributionRequired: true
+    },
+    programs: {
+      disability: { rate: 0.60, maxWeekly: 978, maxWeeks: 30 },
+      familyLeave: { rate: 0.60, maxWeekly: 978, maxWeeks: 5 }
+    }
+  },
+  massachusetts: {
+    name: "Massachusetts",
+    benefitRate: 0.50,
+    maxWeeklyBenefit: 1084,
+    maxWeeks: 12,
+    waitingPeriod: 7,
+    eligibilityRequirements: {
+      minimumEarnings: 5100,
+      minimumWorkWeeks: 30,
+      contributionRequired: true
+    },
+    programs: {
+      familyLeave: { rate: 0.50, maxWeekly: 1084, maxWeeks: 12 }
+    }
+  },
+  connecticut: {
+    name: "Connecticut",
+    benefitRate: 0.95,
+    maxWeeklyBenefit: 900,
+    maxWeeks: 12,
+    waitingPeriod: 0,
+    eligibilityRequirements: {
+      minimumEarnings: 2325,
+      minimumWorkWeeks: 15,
+      contributionRequired: true
+    },
+    programs: {
+      familyLeave: { rate: 0.95, maxWeekly: 900, maxWeeks: 12 }
+    }
+  },
+  maryland: {
+    name: "Maryland",
+    benefitRate: 0.90,
+    maxWeeklyBenefit: 1000,
+    maxWeeks: 12,
+    waitingPeriod: 0,
+    eligibilityRequirements: {
+      minimumEarnings: 900,
+      minimumWorkWeeks: 20,
+      contributionRequired: true
+    },
+    programs: {
+      familyLeave: { rate: 0.90, maxWeekly: 1000, maxWeeks: 12 }
+    }
+  },
+  oregon: {
+    name: "Oregon",
+    benefitRate: 1.00,
+    maxWeeklyBenefit: 1544,
+    maxWeeks: 12,
+    waitingPeriod: 7,
+    eligibilityRequirements: {
+      minimumEarnings: 1000,
+      minimumWorkWeeks: 20,
+      contributionRequired: true
+    },
+    programs: {
+      familyLeave: { rate: 1.00, maxWeekly: 1544, maxWeeks: 12 }
+    }
+  },
+  washington: {
+    name: "Washington",
+    benefitRate: 0.90,
+    maxWeeklyBenefit: 1327,
+    maxWeeks: 16,
+    waitingPeriod: 7,
+    eligibilityRequirements: {
+      minimumEarnings: 1000,
+      minimumWorkWeeks: 12,
+      contributionRequired: true
+    },
+    programs: {
+      familyLeave: { rate: 0.90, maxWeekly: 1327, maxWeeks: 12 }
+    }
+  }
+};
+
 export const calculateMaternityLeavePay = (
   annualSalary: number, 
   leaveWeeks: number, 
@@ -296,45 +463,63 @@ export const calculateMaternityLeavePay = (
   employerPayPercentage: number = 0
 ) => {
   const weeklySalary = annualSalary / 52;
+  const stateKey = employmentState.toLowerCase();
+  const stateProgram = STATE_BENEFITS[stateKey];
   
-  // Basic state benefit calculations (simplified for Phase 1)
   let stateWeeklyBenefit = 0;
   let stateBenefitRate = 0;
   let maxWeeklyBenefit = 0;
+  let eligibilityIssues: string[] = [];
+  let isEligible = true;
+  let programDetails: string[] = [];
   
-  // Common state programs (simplified)
-  switch (employmentState.toLowerCase()) {
-    case 'california':
-      stateBenefitRate = 0.60; // 60% of wages
-      maxWeeklyBenefit = 1540; // 2024 max
-      break;
-    case 'new york':
-      stateBenefitRate = 0.67; // 67% of average weekly wage
-      maxWeeklyBenefit = 1131; // 2024 max
-      break;
-    case 'new jersey':
-      stateBenefitRate = 0.85; // 85% of average weekly wage
-      maxWeeklyBenefit = 1013; // 2024 max
-      break;
-    case 'rhode island':
-      stateBenefitRate = 0.60; // 60% of wages
-      maxWeeklyBenefit = 978; // 2024 max
-      break;
-    default:
-      // No state benefits - FMLA only (unpaid)
-      stateBenefitRate = 0;
-      maxWeeklyBenefit = 0;
-      break;
+  if (stateProgram) {
+    const { eligibilityRequirements, programs } = stateProgram;
+    
+    // Check eligibility requirements
+    if (annualSalary < eligibilityRequirements.minimumEarnings) {
+      eligibilityIssues.push(`Minimum annual earnings: $${eligibilityRequirements.minimumEarnings.toLocaleString()}`);
+      isEligible = false;
+    }
+    
+    if (eligibilityRequirements.contributionRequired) {
+      programDetails.push("State payroll tax contributions required");
+    }
+    
+    if (isEligible) {
+      // Calculate benefits based on available programs
+      let disabilityBenefit = 0;
+      let familyLeaveBenefit = 0;
+      
+      if (programs.disability) {
+        const maxDisabilityWeeks = Math.min(leaveWeeks, programs.disability.maxWeeks);
+        disabilityBenefit = Math.min(weeklySalary * programs.disability.rate, programs.disability.maxWeekly) * maxDisabilityWeeks;
+        programDetails.push(`Disability Insurance: ${Math.round(programs.disability.rate * 100)}% of wages, up to ${maxDisabilityWeeks} weeks`);
+      }
+      
+      if (programs.familyLeave) {
+        const maxFamilyWeeks = Math.min(leaveWeeks, programs.familyLeave.maxWeeks);
+        familyLeaveBenefit = Math.min(weeklySalary * programs.familyLeave.rate, programs.familyLeave.maxWeekly) * maxFamilyWeeks;
+        programDetails.push(`Paid Family Leave: ${Math.round(programs.familyLeave.rate * 100)}% of wages, up to ${maxFamilyWeeks} weeks`);
+      }
+      
+      // Primary benefit calculation (use higher of the two programs)
+      stateWeeklyBenefit = Math.min(weeklySalary * stateProgram.benefitRate, stateProgram.maxWeeklyBenefit);
+      stateBenefitRate = stateProgram.benefitRate;
+      maxWeeklyBenefit = stateProgram.maxWeeklyBenefit;
+    }
+  } else {
+    // No state program available
+    programDetails.push("FMLA provides job protection but no paid benefits");
+    eligibilityIssues.push("No state paid family leave program available");
   }
-  
-  stateWeeklyBenefit = Math.min(weeklySalary * stateBenefitRate, maxWeeklyBenefit);
   
   // Employer benefits
   const employerWeeklyBenefit = hasEmployerBenefits 
     ? (weeklySalary * employerPayPercentage / 100)
     : 0;
   
-  // Total weekly benefit (some states allow combining, simplified here)
+  // Total weekly benefit
   const totalWeeklyBenefit = stateWeeklyBenefit + employerWeeklyBenefit;
   
   // Calculate totals
@@ -342,6 +527,22 @@ export const calculateMaternityLeavePay = (
   const totalRegularPay = weeklySalary * leaveWeeks;
   const incomeGap = totalRegularPay - totalLeavePay;
   const replacementRate = totalLeavePay / totalRegularPay * 100;
+  
+  // Generate recommendations based on state and situation
+  const recommendations = [
+    incomeGap > 0 
+      ? `Consider saving $${Math.round(incomeGap)} to cover your income gap`
+      : 'Your benefits should cover most of your regular income during leave',
+    stateProgram 
+      ? `Apply for ${stateProgram.name} benefits ${stateProgram.waitingPeriod > 0 ? stateProgram.waitingPeriod + 1 : 2}-4 weeks before your leave starts`
+      : 'Check if your employer offers voluntary short-term disability insurance',
+    hasEmployerBenefits 
+      ? 'Verify how employer benefits coordinate with state programs'
+      : 'Ask your employer about available maternity leave benefits',
+    stateProgram?.programs.disability && stateProgram?.programs.familyLeave
+      ? 'You may be eligible for both disability and family leave benefits'
+      : 'Consider the tax implications of maternity benefits in your planning'
+  ];
   
   return {
     weeklySalary: Math.round(weeklySalary),
@@ -353,13 +554,12 @@ export const calculateMaternityLeavePay = (
     incomeGap: Math.round(incomeGap),
     replacementRate: Math.round(replacementRate),
     stateBenefitRate: Math.round(stateBenefitRate * 100),
-    recommendations: [
-      incomeGap > 0 
-        ? `Consider saving $${Math.round(incomeGap)} to cover your income gap`
-        : 'Your benefits should cover your regular income during leave',
-      'Apply for state benefits 2-4 weeks before your leave starts',
-      'Check if your employer requires coordination with state benefits',
-      'Consider the tax implications of maternity benefits in your planning'
-    ]
+    isEligible,
+    eligibilityIssues,
+    programDetails,
+    stateName: stateProgram?.name || "Other State",
+    waitingPeriod: stateProgram?.waitingPeriod || 0,
+    maxStateBenefitWeeks: stateProgram?.maxWeeks || 0,
+    recommendations
   };
 };
