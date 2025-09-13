@@ -694,6 +694,7 @@ export const calculateMaternityLeavePay = (
     stateName: stateProgram?.name || "Other State",
     waitingPeriod: stateProgram?.waitingPeriod || 0,
     maxStateBenefitWeeks: stateProgram?.maxWeeks || 0,
+    leaveWeeks, // Include actual leave weeks for export functions
     recommendations,
     // Phase 3: Advanced Financial Planning Data
     taxImpact: {
