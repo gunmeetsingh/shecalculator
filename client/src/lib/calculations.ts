@@ -287,3 +287,79 @@ export const calculateWaterIntake = (weight: number, activityLevel: string, clim
     ]
   };
 };
+
+export const calculateMaternityLeavePay = (
+  annualSalary: number, 
+  leaveWeeks: number, 
+  employmentState: string, 
+  hasEmployerBenefits: boolean,
+  employerPayPercentage: number = 0
+) => {
+  const weeklySalary = annualSalary / 52;
+  
+  // Basic state benefit calculations (simplified for Phase 1)
+  let stateWeeklyBenefit = 0;
+  let stateBenefitRate = 0;
+  let maxWeeklyBenefit = 0;
+  
+  // Common state programs (simplified)
+  switch (employmentState.toLowerCase()) {
+    case 'california':
+      stateBenefitRate = 0.60; // 60% of wages
+      maxWeeklyBenefit = 1540; // 2024 max
+      break;
+    case 'new york':
+      stateBenefitRate = 0.67; // 67% of average weekly wage
+      maxWeeklyBenefit = 1131; // 2024 max
+      break;
+    case 'new jersey':
+      stateBenefitRate = 0.85; // 85% of average weekly wage
+      maxWeeklyBenefit = 1013; // 2024 max
+      break;
+    case 'rhode island':
+      stateBenefitRate = 0.60; // 60% of wages
+      maxWeeklyBenefit = 978; // 2024 max
+      break;
+    default:
+      // No state benefits - FMLA only (unpaid)
+      stateBenefitRate = 0;
+      maxWeeklyBenefit = 0;
+      break;
+  }
+  
+  stateWeeklyBenefit = Math.min(weeklySalary * stateBenefitRate, maxWeeklyBenefit);
+  
+  // Employer benefits
+  const employerWeeklyBenefit = hasEmployerBenefits 
+    ? (weeklySalary * employerPayPercentage / 100)
+    : 0;
+  
+  // Total weekly benefit (some states allow combining, simplified here)
+  const totalWeeklyBenefit = stateWeeklyBenefit + employerWeeklyBenefit;
+  
+  // Calculate totals
+  const totalLeavePay = totalWeeklyBenefit * leaveWeeks;
+  const totalRegularPay = weeklySalary * leaveWeeks;
+  const incomeGap = totalRegularPay - totalLeavePay;
+  const replacementRate = totalLeavePay / totalRegularPay * 100;
+  
+  return {
+    weeklySalary: Math.round(weeklySalary),
+    stateWeeklyBenefit: Math.round(stateWeeklyBenefit),
+    employerWeeklyBenefit: Math.round(employerWeeklyBenefit),
+    totalWeeklyBenefit: Math.round(totalWeeklyBenefit),
+    totalLeavePay: Math.round(totalLeavePay),
+    totalRegularPay: Math.round(totalRegularPay),
+    incomeGap: Math.round(incomeGap),
+    replacementRate: Math.round(replacementRate),
+    stateBenefitRate: Math.round(stateBenefitRate * 100),
+    recommendations: [
+      incomeGap > 0 
+        ? `Consider saving $${Math.round(incomeGap)} to cover your income gap`
+        : 'Your benefits should cover your regular income during leave',
+      'Apply for state benefits 2-4 weeks before your leave starts',
+      'Check if your employer requires coordination with state benefits',
+      'Consider the tax implications of maternity benefits in your planning'
+    ]
+  };
+};
